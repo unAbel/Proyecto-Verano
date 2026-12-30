@@ -1,0 +1,157 @@
+CHAINFALL | PRUEBAS EN DISPOSITIVOS
+===================================
+
+Estado inicial
+Todas las operaciones físicas de esta guía quedan pendientes. No se ha
+compilado, instalado ni firmado una aplicación móvil durante la automatización.
+Completa INSTRUCCIONES_MULTIPLAYER_UNITY.txt antes de probar la conexión.
+
+1. Preparación
+--------------
+1. Usa el mismo proyecto, configuración y código de ambos paquetes móviles.
+   Guarda el número de versión probado, modelo, sistema operativo y red.
+2. En Unity Hub > Installs > 6000.6.9f1 > Add modules comprueba Android Build
+   Support con SDK, NDK y OpenJDK, e iOS Build Support. Para iOS usa un Mac
+   con Xcode compatible con el sistema instalado en el dispositivo.
+3. En Edit > Project Settings > Player revisa las opciones de cada plataforma.
+   Mantén Portrait, sin landscape. Confirma los identificadores de aplicación
+   que realmente utilizarás. ProjectSettings.asset solo especifica de forma
+   explícita el identificador Standalone. No reutilices ese dato como firma.
+   Cambiar el paquete móvil puede cambiar el almacenamiento de perfil y Lab.
+4. Verifica File > Build Profiles > Scene List. Puzzle.unity va primero.
+   Si creas perfiles nuevos usa la lista global. Mantén el mismo entorno UGS.
+5. Para diagnóstico puedes marcar Development Build en ambos perfiles.
+   No hace falta habilitar Autoconnect Profiler ni Script Debugging.
+
+2. Android
+----------
+1. En File > Build Profiles activa Android con Switch Profile. En Player >
+   Other Settings verifica Scripting Backend IL2CPP, ARM64, Minimum API Level
+   26, Target API Level automático y un Package Name válido. Comprueba que
+   la app resultante tiene permiso INTERNET. Internet Access en Require lo
+   solicita de forma explícita si no se incluye automáticamente.
+2. Activa opciones de desarrollador y depuración USB en el teléfono. Conecta
+   el cable y acepta la autorización de depuración en el dispositivo.
+3. Para instalación local desactiva Build App Bundle. Selecciona el teléfono
+   en Run Device, usa Build And Run y guarda el APK fuera de Assets.
+4. Verifica el arranque en vertical. Si no aparece el teléfono, ejecuta
+   adb devices desde platform-tools del SDK seleccionado en Unity y comprueba
+   el estado device. Para reinstalar el mismo APK firmado de forma compatible
+   puede utilizarse adb install -r seguido de la ruta del APK.
+
+3. iPhone e iPad
+----------------
+1. En File > Build Profiles activa iOS. En Player verifica Target Device
+   iPhone + iPad, iOS mínimo 15.0, Device SDK, IL2CPP, orientación vertical
+   y Bundle Identifier autorizado para tu equipo de desarrollo.
+2. Usa Build en un directorio nuevo fuera de Assets. Abre el proyecto generado
+   en Xcode. Si la exportación incluye un workspace con dependencias, abre
+   ese workspace. En caso contrario abre Unity-iPhone.xcodeproj.
+3. Conecta el dispositivo, autoriza la confianza y activa Developer Mode
+   si lo requiere iOS. En el target Unity-iPhone > Signing & Capabilities
+   selecciona el equipo autorizado y verifica el perfil para el identificador
+   elegido. Esta operación corresponde al desarrollador.
+4. Selecciona el dispositivo físico como destino, usa Product > Run y
+   comprueba la orientación. Repite en iPad.
+
+4. Comprobación local
+----------------------
+1. Abre sin conexión y entra en Individual. Prueba swaps rápidos en ambas
+   direcciones, Raise, pausa, reanudar, reiniciar y Menú. Comprueba récord.
+2. Abre Gameplay Lab. Aplica GarbageCounterattack y repite C1 con D1. Verifica
+   cadena ×2 y dos capas convertidas. Cambia Survival Pressure y repite.
+3. En Versus IA juega Easy, Normal e Insane. Verifica el tablero superior
+   pasivo, el tiempo, avisos de peligro, combos, garbage y revancha. Comprueba
+   que el récord anterior sigue intacto. Evalúa dificultad y respuesta táctil.
+4. En cada dispositivo comprueba clipping, preview, celdas cuadradas, bordes
+   del notch, indicador inferior, diálogos, teclado y mezcla de sonidos.
+
+5. Salas privadas y roles
+-------------------------
+1. Con ambos teléfonos en Wi-Fi abre Online Versus en el iPhone. Pulsa
+   Crear sala privada. Debe aparecer Sala y el código. El creador es Host.
+2. En Android entra en Online Versus, escribe ese código en Código de sala
+   y pulsa Unirse con código. El segundo jugador es Client.
+3. Espera preparación y cuenta atrás. Confirma Online · Host en el creador
+   y Online · Client en el segundo dispositivo. Verifica que el tablero propio de un
+   dispositivo corresponde al rival del otro, con el retraso de red esperable.
+4. Realiza swaps rápidos, combos, cancelaciones y ataques desde ambos lados.
+   Comprueba que cada entrega impacta una vez y que el resultado es opuesto
+   o ambos muestran Empate. Solicita Revancha en uno y luego en el otro.
+   Verifica reloj nuevo y ausencia de garbage o efectos de la partida anterior.
+5. Vuelve al menú en ambos. Repite creando en Android y uniéndote en iPhone.
+6. Repite ambas direcciones con Wi-Fi de redes distintas. Después desactiva
+   Wi-Fi en uno, confirma datos móviles y repite invirtiendo el dispositivo
+   conectado por datos. Repite al menos una sala con iPad en cada rol.
+
+6. Búsqueda pública
+-------------------
+1. Desde Online Versus pulsa Buscar rival en un teléfono. Cancela y comprueba
+   que puedes volver a Individual sin esperar la red.
+2. Vuelve a buscar en ambos dispositivos con pocos segundos de diferencia.
+   El sistema intenta unirse o crear una sala. Nadie elige Host manualmente.
+3. Repite iniciando ambas búsquedas casi simultáneamente. Espera el resultado
+   o el timeout de búsqueda. Comprueba que no quedan dos partidas activas.
+   Si otro usuario compatible está buscando en el entorno puede entrar antes.
+4. Prueba código incorrecto, sala completa y cancelación durante el inicio.
+
+7. Interrupciones
+-----------------
+1. Durante una partida usa Salir en Client y después en Host, en partidas
+   separadas. Registra si se recibió el abandono explícito o se perdió la
+   conexión antes de la notificación.
+2. Corta la conexión del Client 2, 5 y 15 segundos en partidas separadas.
+   Restaura la red y comprueba reconexión o salida controlada. Se permiten
+   dos intentos mientras Relay conserve la asignación. No se garantiza que
+   la aplicación pueda recuperar una asignación caducada.
+3. Pasa de Wi-Fi a datos móviles y vuelve. Lleva cada app a segundo plano y
+   regresa tras una pausa breve y otra prolongada. Registra el tiempo real.
+   La red online no permite pausa manual. El sistema operativo puede detener
+   la ejecución y perderse la conexión.
+4. Cierra el Host en una partida de prueba. El Client debe terminar sin
+   asumir la autoridad. Comprueba que puede abrir otra sala después.
+5. Verifica que una pérdida técnica no se confunda con empate por techo.
+   Conserva hora y rol exactos para correlacionar los logs.
+
+8. Logs y diagnóstico
+----------------------
+Android. En el equipo de desarrollo usa adb logcat -v threadtime Unity:I '*:S'
+o Android Logcat si ya está instalado. iOS. Usa la consola de Xcode durante
+Run o Console de macOS con el dispositivo conectado. En Unity revisa Console
+y en macOS ~/Library/Logs/Unity/Editor.log. Las evidencias automatizadas
+están bajo .codex-runs/gameplay-ai-multiplayer/evidence/ en el proyecto.
+No compartas tokens, códigos privados ni identificadores personales.
+
+No se pudo conectar. Revisa proyecto, entorno, acceso a Authentication,
+Lobby y Relay, código, red y permisos de Internet. Busca Online session failed.
+Tiempo agotado. Comprueba que la sala siga abierta y las versiones coincidan.
+Si solo falla una red, compara con otra que permita UDP y DTLS.
+Partida interrumpida. Busca Online connection interrupted. Anota si hubo
+cambio de IP, suspensión, pérdida del Host o rechazo de compatibilidad.
+Cerrando sala anterior. Espera la limpieza de la operación previa. El modo
+individual continúa disponible. Si persiste, conserva el log de Session leave
+failed o Relay close failed.
+Desfase. Anota tick aproximado, movimiento y resultado. No hay exportador de
+cintas en pantalla. La comparación IL2CPP requiere ejecutar la misma cinta en
+ambas plataformas mediante un harness de desarrollo y contrastar los bytes
+de CompetitiveHash en límites comunes. No se demuestra mirando la animación.
+El coste real se comprueba en Usage de Relay. Los bytes medidos en EditMode
+son datos del codec y no incluyen todo el transporte.
+
+Pendientes de aceptación
+[ ] Android e iOS compilados e instalados con las identidades correctas.
+[ ] Preservación de perfil y Lab offline.
+[ ] Roles inversos, sala privada, búsqueda, cancelación y revancha.
+[ ] Redes diferentes, movilidad, suspensión, abandono y pérdida del Host.
+[ ] Respuesta táctil, claridad visual, sonido y dificultad humana.
+[ ] Hashes Android e iOS IL2CPP, consumo móvil y tráfico real de Relay.
+
+Revisión de presentación y plataforma
+[ ] Seguir CONFIGURACION_IOS_ANDROID.txt para módulos y Player Settings.
+[ ] Verificar icono, splash y visibilidad de la marca en cada launcher.
+[ ] Revisar 16:9, 19.5:9, 20:9 y 4:3, teclado, código y botones.
+[ ] Confirmar área táctil, activación única y reinicio sin efectos residuales.
+[ ] Verificar cadenas x2 y x4, Shock, bloqueo, cancelación, Stop y peligro.
+[ ] Revisar los tres finales y ausencia de sonidos dobles al reconciliar.
+[ ] Confirmar edición de todos los campos de Lab con stripping Minimal.
+[ ] Contrastar tiempo de frame y GC en Client durante lotes y recuperación.

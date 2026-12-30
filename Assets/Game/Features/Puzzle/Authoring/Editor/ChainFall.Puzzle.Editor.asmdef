@@ -1,0 +1,6 @@
+{
+  "name": "ChainFall.Puzzle.Editor",
+  "rootNamespace": "ChainFall.Features.Puzzle.Authoring",
+  "references": ["ChainFall.Puzzle.Core", "ChainFall.Runtime", "UnityEngine.UI", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"]
+}

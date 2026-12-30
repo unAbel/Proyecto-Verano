@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f7b32298e456bdb8729cefe10a5c33, type: 3}
+  m_Name: DefaultSurvivalPressure
+  m_EditorClassIdentifier: ChainFall.Runtime::ChainFall.Features.Puzzle.Authoring.SurvivalPressureConfigAsset
+  _tuning:
+    FirstAttackSeconds: 12
+    EarlyAttackIntervalSeconds: 12
+    MiddleAttackIntervalSeconds: 9
+    LateAttackIntervalSeconds: 7
+    MiddleStageSeconds: 40
+    LateStageSeconds: 80
+    MaxCounterDelaySeconds: 2
+    CounterTicksPerCell: 10
+    QueueAdmissionLimit: 12
+    FirstVolleyComboPanels: 4
+    EarlyComboMaximum: 5
+    MiddleComboMaximum: 7
+    LateComboMaximum: 9
+    MiddleChainPercent: 50
+    LateChainPercent: 75
+    MiddleChainDepth: 2
+    LateMaximumChainDepth: 4
+    Mode: 1
+    UseIndependentPressureSeed: 0
+    PressureSeed: 17
+    EnableCounterattackDelay: 1
+    AutomaticShockPercent: 0
+    AutomaticShockPanelCount: 3

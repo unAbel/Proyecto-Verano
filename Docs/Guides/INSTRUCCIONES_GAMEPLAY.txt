@@ -1,0 +1,294 @@
+CHAINFALL — INSTRUCCIONES DE GAMEPLAY
+=====================================
+
+En Jugar elige Individual para la demo o Gameplay Lab para editarla.
+Versus IA ofrece Easy, Normal e Insane. Online Versus requiere conexión.
+En Versus el tablero de arriba pertenece al rival. Los ataques cancelan primero
+tu cola anterior. Ambos pueden perder en el mismo tick y empatar. Pausa solo
+está disponible en partidas locales. Salir online abandona la partida.
+Individual es el único modo que actualiza tu récord.
+
+Lee primero Cómo empezar. Los escenarios de la lista aparecen por nombre en
+Gameplay Lab. Los ajustes de producción están en Configuration.md. Las reglas
+e invariantes están en ../Architecture/Gameplay.md. Las ideas sin implementar
+están en Future-Mechanics.md.
+
+CÓMO EMPEZAR
+------------
+
+Desliza horizontalmente sobre dos vecinos para ejecutar PuzzleCommand.Swap.
+Puedes colocar un panel sobre un hueco y preparar el siguiente match mientras
+otro clear se resuelve, siempre que los paneles sean elegibles. No hay cambio
+de posiciones en vertical. El objetivo en Normal es mantener altura y puntuar.
+Al acercarte al techo, prepara un match o lleva un panel del techo a un hueco.
+
+Abre Gameplay Lab en la pantalla de juego. El tablero queda en pausa. Gameplay
+edita reglas, velocidad, timings y score. Survival Pressure selecciona Off,
+Automatic o Scheduled. Scenario selecciona un tablero, semilla e instrucciones.
+Usa ‹ y › para buscar un escenario. Apply & Restart valida el borrador y empieza
+una partida nueva. Un error de validación conserva la anterior. Restore Defaults
+recupera el preset en el formulario. Normal vuelve a una partida normal. Close
+vuelve a la partida anterior. Los valores aplicados quedan en gameplay-lab.json
+y el récord normal en profile.json. Un resultado Lab no altera ese récord.
+
+BOARD EDITOR
+------------
+
+En Scenario, elige la herramienta tocando su nombre. Cada celda representa un
+punto del tablero 6×12. Empty elimina un panel o el rectángulo completo tocado.
+Los tipos normales son Coral, Amber, Mint, Azure y Violet. Shock coloca el
+panel especial. Locked usa el tipo seleccionado en el botón Locked. Los
+rectángulos se ponen desde su esquina inferior izquierda, con ancho 1–6 y alto
+1–12. Para cambiar una huella primero quita el rectángulo. La UI rechaza
+colisiones y límites. Apply & Restart vuelve a verificarlo en el Core. Tocar el
+tablero activa UseCustomBoard. Si lo apagas, BoardSeed genera el inicial.
+
+Preview admite seis códigos. GeneratedRows admite filas de seis códigos
+separadas por /. La preview explícita va primero. Al agotar las filas escritas,
+la partida continúa con PCG32. Los códigos de preview y filas generadas no
+admiten huecos. Scheduled admite entradas separadas por /. Cada entrada tiene
+aviso en s, espera en s, fuente, cantidad, ancho, alto y tipo. Usa punto decimal.
+Ejemplo 0.25,0.50,Scheduled,0,2,1,Metal. Combo, Chain y Shock usan cantidad y
+la tabla de AttackRules. Scheduled usa ancho, alto y tipo. BoardSeed y
+PressureSeed pueden ser distintos. Si no se selecciona una semilla de presión
+independiente, se usa BoardSeed en otro stream PCG32.
+
+NOTACIÓN
+--------
+
+Las columnas son A B C D E F, de izquierda a derecha. La fila 1 es el suelo.
+Una lista de filas X / Y comienza abajo con X. C/A/M/Z/V representan Coral,
+Amber, Mint, Azure y Violet. S representa Shock. Punto es hueco. Un * es Locked.
+G, MT y CH identifican Normal, Metal y Chained. A1↔B1 es un swap horizontal.
+
+MATCH, SWAP, GRAVITY Y PREVIEW
+-----------------------------
+
+BasicMatch
+
+    A B C D E F
+ 1  C C A C M Z
+
+C1↔D1 lleva un Coral a C1. BoardState.ScanMatches detecta tres iguales. Primero
+Swap, luego ClearStarted, tres Pop y ClearCommitted. El score suma 30 al
+último pop. No hay ataque ni Stop. Los paneles que pierdan soporte pasan por
+Hovering y Falling, vuelven a ser elegibles al asentarse y pueden hacer Chain.
+Un swap hacia un hueco permite cambiar de columna y ver la caída.
+
+AutomaticRiseLearning y ManualRaise
+
+    A B C D E F
+ 1  C A M Z V C
+ P  V Z M A C V
+
+AutomaticRiseLearning hace subir la preview automáticamente. Con el preset
+Learning la primera fila tarda cerca de 10 s si no hay bloqueos. Al pasar de
+Preview a panel jugable se ilumina y admite selección normal. En ManualRaise,
+la subida automática está apagada. Pulsa Raise con el tablero libre. La fila
+entra en unos 8 ticks desde cero. La fracción de subida no puntúa. El original
+tiene ambas acciones y usa otra progresión según modo. Ajusta
+EnableAutomaticRise, EnableManualRaise, EnableProgressiveRiseSpeed,
+InitialRiseRowsPerSecond, RiseIncrementRowsPerSecond, RiseIncreaseIntervalSeconds,
+MaximumRiseRowsPerSecond y ManualRaiseRowsPerSecond.
+
+COMBO, SIMULTANEOUS MATCHES Y STOP TIME
+------------------------------------
+
+Combo4StopTime: CZ.... / CV.... / AC.... / [CM....]. Intercambia A3↔B3.
+Resultado: 4 Coral, 60 puntos, garbage Normal 3×1, Stop Time 0,70 s.
+
+Combo5Cross: AMCZ.. / CCAC.. / [AZCM..]. Intercambia C2↔D2. Cruce de una línea
+horizontal y una vertical. La intersección cuenta una vez. Son 90 puntos, un
+Normal 4×1 y Stop Time 0,82 s.
+
+SimultaneousMatches: CA.... / CA.... / [AC....]. Intercambia A3↔B3. Las dos
+columnas se completan en el mismo tick. Es Combo ×6, 120 puntos, un Normal 5×1.
+El color puede ser distinto. Se cuentan celdas únicas, no número de líneas.
+
+Combo8: CA.... / CA.... / AC.... / [CA....]. Intercambia A3↔B3. Obtienes 180
+puntos, dos formas Normal 3×1 y 4×1 y Stop Time 1,18 s.
+
+Observa Combo, AttackPrepared, Pop, ClearCommitted, Stop y AttackConfirmed.
+EnableComboAttacks apaga el ataque con independencia del clear y la puntuación.
+EnableStopTime apaga el bonus de parada. Una resolución aún detiene el ascenso
+cuando corresponde. El original tiene combos simultáneos y parada, con otras
+tablas según edición y modo.
+
+CHAIN Y SKILL CHAIN
+-------------------
+
+PassiveChain2: CCACMZ / ..AMM. / [..M...]. Intercambia C1↔D1. La caída prepara
+un segundo triple sin otro gesto. Puntos 30 + 80, garbage Normal 6×1 al cierre.
+
+SkillChain3: CCACMZ / ZMM... / [.ZZ...]. Intercambia C1↔D1. En cuanto veas el
+primer clear, mueve D1↔E1. El Mint puesto en destino recibe los dos Mint que
+bajan. El tercer triple se prepara por caída. Puntos 30 + 80 + 130 = 240,
+garbage Normal 6×2. Chain y el realce de los paneles con causa muestran qué
+eslabón continúa. Si haces el segundo swap demasiado tarde, puede resultar
+un match nuevo sin atribución a la cadena. EnableChainAttacks apaga formas
+salientes y mantiene el encadenamiento, score y feedback. El original también
+permite preparar cadenas activas, con ventanas de movimientos diferentes.
+
+NORMAL, METAL, CHAINED, CONVERSIÓN Y CONTACTO
+--------------------------------------------
+
+DirectGarbageContact, ClassicGarbagePropagation y MetalBoundary:
+
+    A B C D E F
+ 2  G G G G G G     (dos rectángulos separados)
+ 1  C C A C M Z
+
+Intercambia C1↔D1. Por defecto solo A2–C2 recibe contacto directo. Con
+EnableClassicGarbagePropagation, ambos Normal comparten borde y convierten.
+En MetalBoundary el rectángulo derecho es Metal y no recibe propagación desde
+Normal. En MetalDirectContact coloca Metal en A2–C2. El mismo movimiento
+revela su capa, sin segundo match ni resistencia. El original documenta
+propagación entre tipos compatibles. Las piezas aquí pueden convertirse en
+modo directo, por defecto. GarbageConverting inicia el efecto de revelación. Activity confirma
+GarbageConverted y muestra cuántos paneles salieron de la capa.
+
+GarbageCounterattack: CCACMZ con Normal 3×2 desde A2. Intercambia C1↔D1.
+Sale primero la capa inferior. La semilla 24 da tres paneles iguales que
+caen, hacen Chain ×2 y permiten convertir la segunda capa. El contraataque
+sale como 6×1 y ambas eliminaciones puntúan 110. El material que aprovechas
+son los paneles revelados. No hay recurso separado.
+
+ChainedGarbage: CCACAM / ...M.. / ...M... con Chained 3×1 desde A2.
+Intercambia C1↔D1. Al completar el primer lote, observa que desaparecen
+cadenas y candado y que la huella y el ID son los mismos. Después mueve Mint
+de F1 a E1 y de E1 a D1. El triple Mint junto al rectángulo ya Normal
+revela su capa. Cada triple aislado suma 30. GarbageUnlocked indica el paso
+a Normal. Chained es una mecánica de ChainFall. EnableChainedGarbage habilita
+su generación y ChainedGarbageMinimumChainDepth fija un umbral de 4–10.
+ChainedAttack: CCACMV / ZMM... / .ZZ... / [.VV...]. Abre como SkillChain3.
+Después del segundo lote, mueve Violet de F1 a E1 y de E1 a D1. Los Violet
+que bajan completan ×4. Total 420 puntos y 6×3 Chained al cerrar la causa.
+En el fixture Learning, el primer swap lateral de Violet se prueba en el
+tick 103, y el segundo cuatro ticks después.
+
+SHOCK PANEL Y METAL GARBAGE
+--------------------------
+
+ShockPanels: SSASMV. Intercambia C1↔D1. Tres Shock, 30 puntos, un Metal 6×1.
+La pieza tiene marca ! y el garbage distingue Metal con acabado plateado.
+Un cuarto Shock del mismo lote añadiría otro 6×1, además de la forma de
+Combo si corresponde. La regla de Metal toma como referencia las filas
+metálicas por Shock de Panel Attack y el ataque Shock de SNES. El preset
+admite Shock en escenarios, pero ShockPanelPercent 0 evita su generación
+aleatoria. EnableMetalGarbage apaga el ataque específico sin retirar Shock.
+EnableGarbageConversion afecta la conversión de todos los tipos.
+
+LOCKED PANEL
+------------
+
+LockedPanelNoMatch / LockedPanelInMatch: C*C A C M Z en fila 1. Intenta
+A1↔B1: debe rechazarse. C1↔D1 completa tres Coral si
+AllowLockedPanelsInMatches está activo. Con él apagado la pieza bloqueada
+corta el match. En el caso activo, el clear puntúa 30.
+
+UnlockAfterThreeBatches: tablero de SkillChain3 con F1 Locked. Repite ambos
+swaps. F1 conserva su familia, desciende y asciende si se mueve el soporte,
+y descuenta uno al final de cada lote. Tras tres clears aparece PanelUnlocked.
+La regla se ajusta con LockedPanelClearBatches, por defecto 3. Lo que se
+cuenta son lotes de ClearCommitted, no paneles, swaps ni turnos. Es una
+mecánica de ChainFall. El indicador es un candado con el contador restante.
+
+SURVIVAL PRESSURE, INCOMING ATTACK Y CANCELACIÓN
+-----------------------------------------------
+
+SmallGarbage: CAMZVC. No hace falta mover paneles. El guion anuncia Metal 1×1
+y Normal 2×1. Observa IncomingAttack, ReadyTick, GarbageEntered y GarbageImpact.
+El tiempo en pantalla es hasta elegibilidad. La entrega puede esperar por
+resolución, techo, swap en la huella, entrada ocupada o gap de aterrizaje.
+En ConsecutivePressure, A3↔B3 sobre el tablero de Combo4StopTime hace que un
+clear coincida con el aviso. Activity muestra la entrada y el impacto.
+
+CancellationPartial: tablero Combo8. Espera dos avisos de 6 y 4, luego
+A3↔B3. El ataque de 7 consume primero 6 y luego 1. Queda Metal 3×1.
+CancellationFull: tablero Combo4StopTime. Espera aviso de 3, luego A3↔B3.
+Las 3 unidades entrantes desaparecen. CancellationExcess: tablero Combo8.
+Tras aviso de 3, haz A3↔B3. Se cancelan 3 y quedan 4 de excedente. Ningún
+escenario transfiere garbage a un tablero ficticio.
+
+En una partida de dos participantes la autoridad aplica las cancelaciones
+de cada cola y transfiere el excedente después de resolver los dos ticks.
+EnableAttackCancellation está apagado en Normal. Activo, recorta pendiente
+hasta antes de GarbageEntered. Mantiene tipo y área. Las filas completas
+conservan ancho y 1–2 unidades pasan a 1×1 o 2×1. Counterattack Delay cambia
+la próxima emisión automática y es independiente. Si ambos están activos,
+solo el excedente aplica retardo. Las oleadas Scheduled mantienen los tiempos
+escritos. La cancelación por potencia se inspira en el offset de Puyo Puyo.
+El contraataque con paneles revelados pertenece a la familia Panel de Pon.
+
+DANGER Y TOP-OUT
+----------------
+
+DangerTopOut tiene una columna A de doce paneles alternados y el resto vacío.
+A12↔B12 a tiempo puede liberar el techo. Prueba otra vez sin mover: cuando
+vence la gracia, se bloquean nuevas jugadas y se resuelven las ya aceptadas.
+Observa Danger, el aviso y la cuenta de gracia, luego Defeat una sola vez.
+El modo de práctica queda fuera del récord. La gracia es propia del preset y
+se ajusta con GraceSeconds. El original también termina al alcanzar el techo
+según su modo y nivel.
+
+TABLAS DEL PRESET LEARNING
+--------------------------
+
+Score de un lote con n paneles y profundidad d:
+10×n + 20×max(0,n−3) + 50×(d−1). Se confirma con el último Pop.
+Una Chain de d triples tiene 30×d + 25×d×(d−1) puntos acumulados.
+Chain ×2 = 110, ×3 = 240, ×4 = 420. El score de SNES usa tablas de bonus
+distintas según edición. Ningún score procede de la presentación.
+
+Combo, score a profundidad uno, formas de altura uno (ancho):
+  3   30   ninguna
+  4   60   3
+  5   90   4
+  6  120   5
+  7  150   6
+  8  180   3 + 4
+  9  210   4 + 4
+ 10  240   5 + 5
+ 11  270   5 + 6
+ 12  300   6 + 6
+ 13  330   6 × 3 rectángulos
+ 14–19  360–510   6 × 4 rectángulos
+ 20–26  540–720   6 × 6 rectángulos
+ 27–72  750–2100  6 × 8 rectángulos
+El límite estructural visible es 72. Chain ×d usa d−1 filas de ancho seis,
+partidas en bloques de 12 de altura, con la última forma para el resto.
+Por ejemplo, ×13 produce 6×12 y ×14 produce 6×12 + 6×1. Habilitar Chained
+cambia el tipo al alcanzar su umbral. Los Shock producen su Metal de ancho
+seis por Shock del tercero en adelante. El orden de generación al cierre
+es cadena, Shock y combos. La transferencia usa la forma restante.
+
+Timings a 60 ticks/s:
+ SwapTicks 4. ClearTicks 22. Pop n: 22 + 4×min(n,12) + 2×max(0,n−12).
+ HoverTicks 9, baja uno cada 22 s hasta 6. FallTicks 2 por celda.
+ ConversionTicks 18 después del último pop. PreviewPromotionSeconds 0,08 s.
+ Stop por Combo: 0,70 + 0,12×(n−4) s desde ×4.
+ Stop por Chain: 0,95 + 0,20×(d−2) s desde ×2.
+ Se usa el mayor, se suma 0,50 s cerca del techo y se limita a 2,75 s.
+ Stop vigente conserva el mayor nuevo o anterior. Un triple simple no tiene stop.
+ GraceSeconds 2. Raise 8 filas/s.
+ Ascenso normal 0,10 filas/s, +0,05 cada 35 s, tope 0,90.
+ Preset anterior 0,24 filas/s, +0,06 cada 22 s, tope 0,90.
+ Previos de oleada automática: primer aviso 12 s, primer Warning 1,80 s,
+ AttackWarningSeconds 1,45 s, DeliveryGapSeconds 0,80 s desde impacto.
+ Counterattack Delay 10 ticks/unidad, máximo 2 s en un ciclo.
+ 
+GLOSARIO PARA SEGUIR EL CÓDIGO
+-----------------------------
+
+PuzzleCommand / MatchAuthority: intención del jugador, aceptación y tick.
+PuzzleSession / BoardState: puntuación, reglas, fases y ocupación.
+AttackRules: tamaño, tipo, potencia y geometría restante.
+ReadyTick / NextAttackWaitReason: elegibilidad y motivo real para diferir.
+ClearStarted / Pop / ClearCommitted: detección, animación y lote confirmado.
+GarbageConverting / GarbageConverted / GarbageUnlocked: fases de rectángulo.
+AttackPrepared / AttackConfirmed / AttackTransferred: previsión, generación y
+transferencia a un participante. AttackCancelled y AttackExcess muestran
+contabilidad. RivalDelayed es exclusivamente presión de supervivencia.
+ScenarioSetup / GameplayLabDraft: datos de arranque, borrador y configuración.
+PuzzleTheme / PieceBadge: apariencia. La calidad visual y el tacto se evalúan
+manualmente en pantalla. Consulta el historial de evidencias para la suite.

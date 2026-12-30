@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PuzzleArt
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 21300000, guid: afca205fb676d47bd949f48a628949bc, type: 3}
+    - {fileID: 21300000, guid: 4e628a124adc1476e9750fb42f09e596, type: 3}
+    - {fileID: 21300000, guid: 1caee469ffd7d46a49128898aa370c37, type: 3}
+    - {fileID: 21300000, guid: e5454223295ee449280b19f341795393, type: 3}
+    - {fileID: 21300000, guid: b14139769cde24e8d94c2cdd022b93b0, type: 3}
+    - {fileID: 21300000, guid: 1fff77e7ef3a045089143e599e886f58, type: 3}
+    - {fileID: 21300000, guid: 99bb7f4b84c714843b847e0224c630fa, type: 3}
+    - {fileID: 21300000, guid: 5a6b8c4f5109d44dcbe692dcb71d0e20, type: 3}
+    - {fileID: 21300000, guid: 87882490e97824cd59d775d2646d27e3, type: 3}
+    - {fileID: 21300000, guid: 49826f290649e44efa38dcc08e5dc739, type: 3}
+    - {fileID: 21300000, guid: 4cd9a44d43c294257bf38b0c11258a80, type: 3}
+    - {fileID: 21300000, guid: 6d2791c25c87b4a4aa60a5e5123fc4d9, type: 3}
+    - {fileID: 21300000, guid: 2688e8ecec2e7429c8ab8d5f8534d772, type: 3}
+    - {fileID: 21300000, guid: 7926c5da99343482d8a9006df29be8fa, type: 3}
+    - {fileID: 21300000, guid: a39781413657a4a4fb96b629386e10fa, type: 3}
+    - {fileID: 21300000, guid: fd6e9a4f69a574e1b833b30c2f2752c6, type: 3}
+    - {fileID: 21300000, guid: 7fd89883ff3e947a8b59bb9beed46ddb, type: 3}
+    - {fileID: 21300000, guid: 66df129fb472d4e3281b3b60a28f02a0, type: 3}
+    - {fileID: 21300000, guid: 55bcf78a618464e63a173111f255af71, type: 3}
+    - {fileID: 21300000, guid: be6ce59ae249d49688cf63a33f72c441, type: 3}
+    - {fileID: 21300000, guid: 825ca351f74c1410ea3d60743adaad69, type: 3}
+    - {fileID: 21300000, guid: e9d42bf739f98470cb7b4914a2e340eb, type: 3}
+    - {fileID: 21300000, guid: b96dbe5e01dfe446cb45a8505ac86574, type: 3}
+    - {fileID: 21300000, guid: 2c22ab0318d8f4efcbf7cceb9f438ad7, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 87882490e97824cd59d775d2646d27e3: 21300000
+    - a39781413657a4a4fb96b629386e10fa: 21300000
+    - 825ca351f74c1410ea3d60743adaad69: 21300000
+    - 4e628a124adc1476e9750fb42f09e596: 21300000
+    - 6d2791c25c87b4a4aa60a5e5123fc4d9: 21300000
+    - 2c22ab0318d8f4efcbf7cceb9f438ad7: 21300000
+    - e5454223295ee449280b19f341795393: 21300000
+    - 7fd89883ff3e947a8b59bb9beed46ddb: 21300000
+    - b14139769cde24e8d94c2cdd022b93b0: 21300000
+    - 1fff77e7ef3a045089143e599e886f58: 21300000
+    - e9d42bf739f98470cb7b4914a2e340eb: 21300000
+    - 49826f290649e44efa38dcc08e5dc739: 21300000
+    - 1caee469ffd7d46a49128898aa370c37: 21300000
+    - 55bcf78a618464e63a173111f255af71: 21300000
+    - be6ce59ae249d49688cf63a33f72c441: 21300000
+    - 7926c5da99343482d8a9006df29be8fa: 21300000
+    - 99bb7f4b84c714843b847e0224c630fa: 21300000
+    - 2688e8ecec2e7429c8ab8d5f8534d772: 21300000
+    - 4cd9a44d43c294257bf38b0c11258a80: 21300000
+    - b96dbe5e01dfe446cb45a8505ac86574: 21300000
+    - fd6e9a4f69a574e1b833b30c2f2752c6: 21300000
+    - 5a6b8c4f5109d44dcbe692dcb71d0e20: 21300000
+    - afca205fb676d47bd949f48a628949bc: 21300000
+    - 66df129fb472d4e3281b3b60a28f02a0: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_RenderDataMap: {}
+  m_Tag: PuzzleArt
+  m_IsVariant: 0
+  m_Guid: f97a6872076c54f21b7c055c0deee427

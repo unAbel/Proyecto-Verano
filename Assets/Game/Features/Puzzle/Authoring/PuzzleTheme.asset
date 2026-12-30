@@ -1,0 +1,186 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3c2c805fc6774ef0b4f7a162c5b72a4, type: 3}
+  m_Name: PuzzleTheme
+  m_EditorClassIdentifier: ChainFall.Runtime::ChainFall.Features.Puzzle.Presentation.PuzzleTheme
+  _displayName: ChainFall
+  _controlKey: {fileID: 21300000, guid: e9d42bf739f98470cb7b4914a2e340eb, type: 3}
+  _interfacePlate: {fileID: 21300000, guid: 6d2791c25c87b4a4aa60a5e5123fc4d9, type: 3}
+  _panelFaces:
+  - {fileID: 21300000, guid: 99bb7f4b84c714843b847e0224c630fa, type: 3}
+  - {fileID: 21300000, guid: 4e628a124adc1476e9750fb42f09e596, type: 3}
+  - {fileID: 21300000, guid: 7926c5da99343482d8a9006df29be8fa, type: 3}
+  - {fileID: 21300000, guid: e5454223295ee449280b19f341795393, type: 3}
+  - {fileID: 21300000, guid: be6ce59ae249d49688cf63a33f72c441, type: 3}
+  _panelMarks:
+  - {fileID: 21300000, guid: 1fff77e7ef3a045089143e599e886f58, type: 3}
+  - {fileID: 21300000, guid: afca205fb676d47bd949f48a628949bc, type: 3}
+  - {fileID: 21300000, guid: 2688e8ecec2e7429c8ab8d5f8534d772, type: 3}
+  - {fileID: 21300000, guid: 1caee469ffd7d46a49128898aa370c37, type: 3}
+  - {fileID: 21300000, guid: 55bcf78a618464e63a173111f255af71, type: 3}
+  _panelColors:
+  - {r: 1, g: 0.39, b: 0.43, a: 1}
+  - {r: 1, g: 0.74, b: 0.27, a: 1}
+  - {r: 0.34, g: 0.91, b: 0.67, a: 1}
+  - {r: 0.33, g: 0.74, b: 1, a: 1}
+  - {r: 0.7, g: 0.52, b: 0.99, a: 1}
+  _markColors:
+  - {r: 1, g: 0.97, b: 0.94, a: 1}
+  - {r: 0.19, g: 0.1, b: 0.05, a: 1}
+  - {r: 0.04, g: 0.22, b: 0.19, a: 1}
+  - {r: 0.05, g: 0.17, b: 0.28, a: 1}
+  - {r: 0.99, g: 0.96, b: 1, a: 1}
+  _garbage: {r: 0.47, g: 0.45, b: 0.67, a: 1}
+  _conversion: {r: 0.88, g: 0.77, b: 1, a: 1}
+  _accent: {r: 0.37, g: 0.94, b: 0.8, a: 1}
+  _danger: {r: 1, g: 0.43, b: 0.4, a: 1}
+  _chain: {r: 0.73, g: 0.59, b: 1, a: 1}
+  _previewTint: {r: 0.53, g: 0.61, b: 0.76, a: 1}
+  _previewOpacity: 0.65
+  _previewPromotionSeconds: 0.08
+  _swap:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _swapArcCells: 0.043
+  _fall:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _pulse:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.22
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.58
+      value: 0.27
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _decay:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _hoverLift: 0.045
+  _squash: 0.12
+  _landSeconds: 0.13
+  _panelFill: 1
+  _markSize: 0.89
+  _clearGlow: 0.45
+  _popSeconds: 0.24
+  _impactSeconds: 0.36
+  _attackSeconds: 0.48
+  _calloutSeconds: 0.95
+  _modalSeconds: 0.24
+  _dangerPulseSeconds: 0.62
+  _impactShakeCells: 0.041
+  _shardsPerPop: 4
+  _warningLiftCells: 0.062
+  _criticalLiftCells: 0.097
+  _criticalShakeCells: 0.031
+  _garbageSquash: 0.16
+  _garbageSettleSeconds: 0.18
+  _attackReadoutSeconds: 2.1
+  _attackPartStaggerSeconds: 0.065
+  _chainHighlight: 0.35

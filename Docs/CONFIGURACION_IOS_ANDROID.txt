@@ -1,0 +1,81 @@
+CHAINFALL | PREPARACIÓN MÓVIL
+
+Estado de la revisión
+Se preparó Unity 6000.6.9f1 en macOS. Se detectaron iOS Build Support y
+Xcode 26.3 (17C529). Falta Android Build Support en esta instalación.
+No se generaron builds, proyectos Xcode, credenciales ni resultados físicos.
+
+1. Preparar herramientas y perfiles
+   En Unity Hub > Installs > 6000.6.9f1 > Add modules instala Android Build
+   Support con Android SDK & NDK Tools y OpenJDK. En otro Mac instala iOS
+   Build Support y Xcode compatible con el dispositivo y el SDK exigido
+   para distribución. Abre Xcode y completa la instalación del SDK iOS.
+   Revisa Xcode > Settings > Locations > Command Line Tools.
+   En Unity abre File > Build Profiles y comprueba Scene List global.
+   Assets/Game/Scenes/Puzzle.unity es la única escena habilitada.
+   Selecciona la plataforma o usa Add Build Profile si aún no existe.
+   Usa Switch Profile, deja importar y evita overrides de escena o Player
+   Settings que sustituyan los valores globales.
+
+2. Revisar Edit > Project Settings > Player
+   Portrait sin autorrotación horizontal. Input System 1.20.1, uGUI 2.6.0,
+   URP 17.6.0 y API gráfica automática, sin cambio de pipeline. Comprueba
+   Metal en iOS. IL2CPP y Managed Stripping Level Minimal en ambas. Strip
+   Engine Code permanece activo. Assets/Game/link.xml conserva campos
+   consultados por Gameplay Lab. Comprueba Lab y restauración en IL2CPP.
+   Solo existe ID explícito Standalone. Define los identificadores móviles
+   propios en Other Settings > Identification antes de instalar. Conserva
+   el mismo identificador por plataforma entre actualizaciones para
+   preservar los datos locales. No cambies el Cloud Project ID.
+
+3. iPhone e iPad
+   Perfil iOS, Device SDK, mínimo 15.0 y Target Device iPhone + iPad.
+   Usa un dispositivo físico con arquitectura arm64 y comprueba arm64 en
+   Architectures del target exportado. Mantén los modos de fondo apagados.
+   Conecta el iPhone, acepta la confianza y habilita Developer Mode cuando
+   lo pida iOS. Build a una carpeta nueva fuera de Assets. Abre el workspace
+   si se genera o Unity-iPhone.xcodeproj. En Signing & Capabilities del
+   target Unity-iPhone asigna tu equipo y resuelve el perfil para tu Bundle
+   Identifier. No se configuró signing en esta sesión. Selecciona el iPhone
+   y Product > Run. Repite con el iPad, verificando orientación vertical,
+   teclado, márgenes, preview, tablero rival y retorno desde segundo plano.
+   Si el destino no aparece comprueba el cable, confianza, SDK y versión de
+   Xcode. Si falla el firmado comprueba equipo, ID y alta del dispositivo.
+
+4. Android
+   Perfil Android, IL2CPP, ARM64, mínimo API 26 y Target API automático.
+   Revisa Preferences > External Tools para usar las herramientas del Hub.
+   Activa Opciones de desarrollador y Depuración USB. Acepta la clave del
+   equipo. Comprueba adb devices. Para instalar localmente desmarca Build
+   App Bundle, elige Run Device y Build And Run para generar un APK nuevo.
+   Comprueba INTERNET en el manifiesto combinado. Internet Access sigue en
+   automático. Si falta, selecciona Require antes de volver a compilar.
+   Una firma incompatible impide actualizar. Preserva datos y usa la misma
+   firma de desarrollo. Ningún permiso de cámara, micrófono o ubicación es
+   requisito de ChainFall.
+
+5. Identidad provisional
+   Assets/Game/Branding/ChainFallIcon.png es RGB opaco 1024 x 1024.
+   Se usa en Default Icon y los 19 slots iOS. Android hereda el icono
+   global. Comprueba máscara del launcher tras instalar su módulo.
+   Assets/Game/Branding/ChainFallMark.png es RGBA 1024 x 1024, Sprite
+   Single. Player > Splash Image contiene el logo de dos segundos sobre
+   azul oscuro y conserva Show Unity Logo. El lanzamiento nativo de iOS
+   conserva la configuración del sistema, separado del splash de Unity.
+   Para reemplazar, sobrescribe los PNG en la misma ruta conservando .meta,
+   GUID, formatos y Sprite Single. Reimporta y verifica Icon y Splash Image
+   en ambos perfiles. ChainFall > Apply mobile branding vuelve a asignar
+   los slots iOS y el global al icono común y aplica IL2CPP iOS y stripping
+   Minimal. Úsalo solo si quieres restaurar esa configuración compartida.
+   No lo ejecutes sobre variantes personalizadas de icono por plataforma.
+
+6. Servicios y aceptación
+   Sigue INSTRUCCIONES_MULTIPLAYER_UNITY.txt para Authentication, Sessions,
+   Lobby, Quick Join y Relay con UTP DTLS. No desactives validación de
+   certificados. Comprueba hora del dispositivo y conectividad UDP.
+   Ejecuta PRUEBAS_FISICAS_ANDROID_IOS.txt en ambos sentidos, con redes
+   separadas, salida, suspensión, pérdida de Host y revancha. Conserva
+   logs de Xcode y adb logcat con hora y versión. Si solo falla IL2CPP,
+   comprueba excepciones de tipos y campos antes de cambiar stripping.
+   Construcción, instalación, identidad externa, servicio real, rendimiento,
+   tacto, mezcla y aceptación artística permanecen pendientes.

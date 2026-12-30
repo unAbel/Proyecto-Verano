@@ -1,0 +1,5 @@
+{
+  "name": "ChainFall.Runtime",
+  "rootNamespace": "ChainFall",
+  "references": ["ChainFall.Multiplayer.Unity", "ChainFall.Multiplayer.Protocol", "ChainFall.Puzzle.Core", "UnityEngine.UI", "Unity.InputSystem"]
+}

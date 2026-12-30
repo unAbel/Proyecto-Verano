@@ -1,0 +1,826 @@
+CODEX CLI — TRABAJO EN DOS FASES Y REANUDACIÓN AUTOMÁTICA
+macOS | Unity / Xcode | Referencia: 30/11/2026
+
+================================================================
+1. INSTRUCCIONES PARA CHATGPT AL RECIBIR ESTE TXT
+================================================================
+
+Este documento es una guía reutilizable para preparar tareas nuevas de
+Codex CLI en un proyecto local. No es una tarea de implementación ni
+una orden para ejecutar el script de referencia sin adaptarlo.
+
+Al adjuntar este TXT en un chat nuevo, basta escribir:
+"Usa esta guía para preparar una nueva tarea de Codex en dos fases."
+
+
+1. Pregunta únicamente por los datos que falten para preparar la tarea:
+   - Proyecto (Unity, Xcode u otro) y ruta absoluta en la Mac.
+   - Objetivo concreto, restricciones, tareas y criterios de aceptación.
+   - Documentos de arquitectura, skills, herramientas, dependencias y
+     versiones relevantes; distinguir lo instalado de lo pendiente.
+   - Entorno de validación disponible y pruebas permitidas/prohibidas.
+   - Modelo y nivel de razonamiento si se desea cambiar el valor de
+     referencia (GPT-6.2 Astra, High).
+   No pidas archivos que Codex pueda leer directamente en el proyecto.
+   No repitas preguntas ya respondidas. No solicites claves, tokens ni
+   credenciales privadas. Pide comandos de comprobación solo si aportan
+   valor o resuelven una duda bloqueante.
+
+2. Entrega instrucciones breves, paso a paso, para abrir Codex en el
+   proyecto correcto y un prompt inicial completo de DOS FASES, en un
+   bloque Markdown de código de texto simple, listo para copiar.
+   Usa la plantilla de la sección 3 y adáptala a la tarea real.
+   Todavía NO generes el script de fase 2.
+
+3. Espera que el usuario traiga la propuesta de fase 1. Revísala contra
+   sus objetivos, riesgos, permisos y restricciones. Si hace falta,
+   prepara un prompt de precisiones para la misma sesión. No apruebes
+   automáticamente una propuesta ni introduzcas tareas adicionales.
+   Si falta información que pueda impedir el trabajo nocturno, resolverla
+   ahora. Si hay limitaciones aceptables, dejarlas explícitas.
+
+4. Cuando el usuario apruebe el alcance definitivo, pide el ID exacto
+   de la sesión y guíalo para recuperarlo si aún no lo tiene. Prepara
+   recién entonces el script Python adaptado a la tarea y a la propuesta
+   aprobada, usando como base el script completo de la sección 6.
+   Entrégalo directamente en UN bloque de código Markdown, incluido el
+   comando python3 y el delimitador PY, listo para pegar en Terminal.
+   No entregar un .py separado, un ZIP ni un supervisor genérico vacío.
+   No exigir modificar manualmente partes internas del script.
+
+5. Acompaña el script con los comandos exactos de Terminal, el orden de
+   apertura/cierre de Codex, caffeinate -dims, las condiciones de
+   ejecución, cómo confirmar APRUEBO y cómo revisar la entrega.
+   No prometer que funcionará con todas las versiones del CLI ni que
+   cualquier permiso concedido en fase 1 persistirá tras una reanudación.
+
+Respuesta inicial esperada de ChatGPT: pedir solo los datos faltantes y,
+cuando estén disponibles, elaborar el prompt inicial y los comandos.
+No repetir este TXT en la conversación.
+
+================================================================
+2. PREPARACIÓN DEL PROYECTO Y SESIÓN DE CODEX
+================================================================
+
+En Terminal (zsh de macOS), sustituir la ruta por la del proyecto real:
+
+cd "/ruta/absoluta/del/proyecto"
+pwd -P
+git status --short
+command -v codex
+codex --version
+python3 --version
+
+No reinstalar herramientas que ya funcionen. Si se desconocen comandos o
+flags, consultar la ayuda del CLI instalado:
+
+codex --help
+codex exec --help
+codex exec resume --help
+
+El script probado utiliza Python 3.8+ y módulos de la biblioteca estándar;
+no requiere pip ni paquetes Python externos. El CLI y su app-server deben
+admitir los métodos y esquema de cuota usados por el script.
+
+Iniciar Codex en esa misma ruta:
+
+codex
+
+Dentro de la interfaz de Codex (no en el shell), usar /model para elegir
+el modelo y razonamiento; consultar /status para confirmar la sesión,
+el modelo y el directorio. Referencia probada en fase 2: modelo
+GPT-6.2 Astra, identificador gpt-6.2-astra y reasoning high.
+No asumir que la sintaxis o los nombres estarán disponibles para siempre.
+Si no aparecen, verificar las opciones de la versión instalada y pedir
+al usuario que confirme el modelo alternativo. No cambiarlo en silencio.
+
+Pegar el prompt de fase 1 generado para la tarea. Mantener una sola sesión
+para la auditoría, aclaraciones y propuesta definitiva.
+
+RECUPERAR EL ID DE SESIÓN
+- En Codex, ejecutar /status; copiar el Session ID si está visible.
+- Si no aparece, revisar /help y la información que muestra Codex al
+  salir de la sesión (normalmente el comando codex resume <ID>).
+- Como alternativa, consultar la ayuda de codex resume y localizar la
+  sesión correcta mediante el selector, verificando proyecto y tarea.
+- No inventar el UUID ni utilizar --last sin verificar la sesión correcta.
+  El supervisor exige un UUID y verifica el directorio con thread/read.
+
+UNITY — REFERENCIA DEL ENTORNO QUE YA FUNCIONÓ
+Proyecto: /Users/unabel/Desktop/git/Pachinko-Heroes
+Unity macOS: 6000.6.9f1 (referencia histórica, no requisito universal).
+El tutorial anterior registraba Codex CLI 0.172.0, Unity CLI 1.1.0,
+Unity Agent Plugin 0.1.10-beta y Unity Pipeline 1.0.1. Confirmar versiones
+solo cuando sea necesario; no reinstalar automáticamente.
+Skills del proyecto: $pachinko-architecture, $canvas-vfx-2d y skills
+oficiales pertinentes de Unity, si siguen instaladas. Leer sus SKILL.md
+y únicamente los contratos/documentos relevantes de la tarea.
+Si la tarea necesita operar el Editor, abrir el proyecto correcto desde
+Unity Hub, fuera de Play Mode y sin compilación/importación activa.
+Comprobaciones opcionales de conexión, usadas en el tutorial anterior:
+
+unity pipeline editors
+unity command editor status
+
+No exigir Unity abierto ni ejecutar el Editor para tareas que puedan
+resolverse por inspección estática. Acordar si se permiten Play Mode,
+builds, previews, capturas y pruebas en dispositivos. Evitar abrir otra
+instancia del mismo proyecto. No guardar escenas ajenas a la tarea.
+Preservar GUID, FileID, .meta, referencias serializadas, prefab overrides,
+contratos de arquitectura, configuración y cambios locales del usuario.
+
+XCODE — ADAPTACIÓN AL ENTORNO REAL
+Proyecto de referencia: /Users/unabel/Desktop/git/PronounceAI
+Scheme usado anteriormente: PronounceAI. Arquitectura SwiftUI + TCA.
+Estos datos son orientativos; confirmar si la tarea usa otro proyecto.
+Determinar, según el caso: ruta del .xcodeproj o .xcworkspace, scheme,
+configuración, SDK, destino de prueba, dependencias SPM/CocoaPods y
+contratos de arquitectura (por ejemplo ARQUITECTURA_TCA.txt, si existe).
+Comprobaciones cuando corresponda:
+
+xcodebuild -version
+xcode-select -p
+xcodebuild -list -project "/ruta/real/Proyecto.xcodeproj"
+
+Para workspace usar -workspace en lugar de -project. xcodebuild -list
+puede resolver dependencias: usarlo solo con los permisos y red acordados.
+No reinstalar Xcode, paquetes ni pods; no cambiar signing, provisioning,
+entitlements, bundle IDs, Team, perfiles, proyectos Firebase ni cuentas
+sin aprobación. Acordar si se permite compilación, simulador, dispositivo,
+resolución de paquetes y escritura en DerivedData/cache. No archivar,
+exportar ni publicar si no se pidió. Mantener Xcode abierto solo si la
+tarea lo necesita. No usar comandos de Unity en un proyecto Xcode.
+La reanudación automática se probó en Unity, NO en Xcode. La lógica del
+supervisor es independiente del motor, pero falta una prueba real allí.
+
+================================================================
+3. PLANTILLA DE PROMPT INICIAL PARA CODEX (DOS FASES)
+================================================================
+
+ChatGPT debe sustituir los campos entre corchetes y eliminar las partes
+que no correspondan. Incorporar las instrucciones de la tarea concreta;
+no pegar literalmente una plantilla incompleta.
+
+-------------------- INICIO DE LA PLANTILLA --------------------
+
+ENTRADA
+Proyecto: [nombre, tipo, ruta absoluta, plataforma y versiones relevantes].
+Herramientas/skills disponibles: [solo las confirmadas y pertinentes].
+Documentación/contratos: [rutas o nombres reales; localízalos si faltan].
+Estado actual y restricciones: [hechos confirmados, no suposiciones].
+Objetivo y tareas: [requisitos concretos y criterios de aceptación].
+Pruebas permitidas y prohibidas: [alcance y entorno disponibles].
+
+DOS FASES ESTRICTAS
+FASE 1: audita el estado real y formula una propuesta. No implementar,
+modificar archivos persistentes, assets, escenas, configuración o datos,
+ni publicar cambios remotos. Se permiten lecturas e inspecciones seguras
+necesarias para la auditoría. Si alguna comprobación escribe archivos o
+requiere una autorización, pedirla antes de realizarla. Detente al
+entregar la propuesta; no iniciar fase 2 sin mi aprobación explícita.
+
+FASE 2: implementar únicamente la propuesta definitiva aprobada y sus
+precisiones posteriores. Trabajar directamente en el proyecto local.
+La aprobación se enviará posteriormente mediante un supervisor de Codex
+CLI que podrá reanudar la misma sesión tras el reinicio de la cuota.
+
+ARQUITECTURA Y ALCANCE
+Lee las skills y contratos pertinentes. Respeta invariantes y fuentes de
+verdad. Evita refactorizaciones innecesarias, sobreingeniería y cambios
+ajenos. Si la implementación existente es mejor en un aspecto flexible,
+consérvala. Justifica desviaciones de arquitectura y reporta problemas
+críticos ajenos al alcance sin corregirlos unilateralmente.
+No pidas archivos disponibles localmente. Identifica requisitos ambiguos,
+recursos faltantes y decisiones bloqueantes antes de iniciar fase 2.
+No uses MCP, subagentes u otras herramientas no aprobadas.
+Conserva los cambios locales previos, la compatibilidad y las referencias.
+
+FASE 1 — PLAN DE EJECUCIÓN Y PERMISOS (OBLIGATORIO)
+La fase 2 podrá ejecutarse de noche sin intervención humana. Anticipa
+permisos y dependencias con especial rigor: no te limites al camino ideal;
+considera también comprobaciones, correcciones y alternativas razonables
+que podrían requerirse durante la implementación y tras una reanudación.
+Identifica, antes de finalizar fase 1:
+- Comandos/herramientas necesarios y alternativas; rutas de lectura y
+  escritura, archivos del proyecto, caches, temporales y logs relevantes.
+- Acceso al Editor/CLI de Unity, Xcode, xcodebuild, simulador, dispositivos,
+  compiladores, dependencias o red, únicamente si aplica a la tarea.
+- Qué requiere autorización interactiva, aprobación automática del CLI,
+  permisos del sistema macOS (TCC), una credencial ya configurada o una
+  acción previa del usuario; qué ya está disponible y qué no se verificó.
+- Permisos necesarios y permisos preventivos razonablemente previsibles,
+  acotados a comandos/rutas/operaciones concretos. Explica su finalidad,
+  riesgo, alcance y si pueden requerirse nuevamente al reanudar.
+- Dependencias faltantes y preparación manual imprescindible antes de
+  iniciar la fase 2. No instalar ni cambiar configuraciones por iniciativa.
+
+Solicita en fase 1 las autorizaciones pertinentes, incluidas las
+preventivas de bajo riesgo, y los pasos concretos que debo realizar antes
+de ausentarme. No solicites permisos globales indiscriminados ni acceso
+a credenciales por precaución. No desactives sandbox, protecciones del
+sistema, autenticación o controles de gasto. No ejecutes comandos con
+escrituras del proyecto solo para obtener una aprobación anticipada.
+Distingue mi aprobación del alcance de los permisos técnicos del CLI y
+de macOS: una respuesta de texto no concede por sí sola esos permisos.
+Si no puedes garantizar que se mantendrán al reanudar, indícalo y
+propón una alternativa acotada o declara la operación pendiente.
+
+FASE 1 — ENTREGA
+Por tarea: arquitectura aplicada, hallazgo comprobado, propuesta
+específica, impacto, riesgo, archivos/módulos relevantes y validación
+prevista. Incluye permisos, dependencias y preguntas bloqueantes en una
+sección breve. Prioriza problemas reales, no listas teóricas.
+Indica qué no pudiste verificar. Detente y espera mi aprobación.
+
+FASE 2 — EJECUCIÓN NOCTURNA Y CONTINUIDAD
+Al iniciar o reanudar, revisar el estado real, git status, git diff y el
+checkpoint persistente que indicará el supervisor. No repetir trabajo
+terminado ni revertir cambios previos. Actualizar el checkpoint después
+de cada bloque consistente con trabajo completado, archivos, pruebas,
+pendientes, bloqueos y siguiente acción. No guardarlo únicamente en Temp.
+Usar solo permisos autorizados y alternativas seguras. Ante un bloqueo,
+continuar con tareas independientes cuando sea posible y documentarlo.
+No modificar permisos globales, credenciales, servicios externos, ni
+realizar commit, push, despliegues u operaciones destructivas sin permiso.
+No modificar funcionalidades ajenas ni instalar dependencias innecesarias.
+Realizar únicamente pruebas aprobadas y registrar resultados reales.
+Actualizar documentación relevante cuando cambien contratos o procesos.
+Al terminar, entregar resumen por tarea, archivos afectados, pruebas,
+limitaciones y pendientes reales. El marcador final exacto será indicado
+por el supervisor en la fase 2. No declararlo si queda trabajo aprobado
+pendiente. No afirmar validaciones que no se realizaron.
+
+---------------------- FIN DE LA PLANTILLA ---------------------
+
+================================================================
+4. APROBACIÓN Y GENERACIÓN DEL SCRIPT PARA LA TAREA REAL
+================================================================
+
+Después de la fase 1, el usuario puede traer al chat la propuesta y sus
+precisiones, sin necesidad de compartir todo el historial de Codex.
+Resolver contradicciones y bloqueantes. El prompt definitivo del script
+será la aprobación explícita y las condiciones de implementación, no una
+nueva auditoría ni una ampliación unilateral del alcance.
+
+ANTES de generar el script, ChatGPT debe confirmar o conservar:
+- ROOT: ruta absoluta del proyecto real y directorio de la sesión.
+- SID: UUID de la sesión, solicitado al ejecutar el script (o confirmado
+  previamente). No usar el de la prueba histórica para una tarea nueva.
+- OUT: directorio persistente por tarea y SID, dentro del proyecto (o
+  ruta autorizada). Mantener el mismo OUT al reanudar una tarea existente.
+- MARK: marcador inequívoco de finalización, único para esa tarea.
+- CODEX: ejecutable real; AUTH: autenticación ChatGPT, como en la prueba.
+- Modelo y reasoning: valores aprobados y disponibles en la versión CLI.
+- Prompt: propuesta aprobada, precisiones, restricciones, permisos,
+  validaciones, checkpoint y marcador final. No incluir claves privadas.
+- Comprobación de flags de la versión instalada y autorización del
+  usuario para usar --approve-for-me. El flag se usó en la prueba real;
+  no sustituye permisos del sistema ni constituye una garantía de acceso.
+
+Conservar la mecánica probada: app-server, initialize, thread/read,
+account/rateLimits/read, validación de cuenta, bloqueo de gasto,
+ventanas de 300 y 10080 minutos, reinicio + margen, resume con el mismo
+SID, JSONL/stderr/último mensaje, bloqueo concurrente, checkpoint y
+marcador. No sustituir por sleeps fijos de cinco horas, bucles de
+reintento indiscriminados, nuevas sesiones, otras cuentas o compra de
+créditos. No intentar evitar los límites del servicio: esperar el reset.
+El original exige que no haya créditos adicionales disponibles; mantener
+esa condición salvo que el usuario decida explícitamente otra política.
+No presentar este control previo como garantía de gasto cero durante
+una ejecución activa: la recarga automática debe estar desactivada.
+
+Si se detecta una incompatibilidad real, adaptar lo mínimo indispensable,
+explicar qué cambió y qué no se probó. No inventar métodos del app-server,
+flags ni campos de cuota. Si el esquema no coincide, detenerse, comprobar
+la versión y corregir antes de ejecutar; no ignorar validaciones.
+El script referencia no guarda el prompt por separado; conservar el texto
+exacto usado en cada tarea si se necesita reiniciar manualmente.
+
+================================================================
+5. EJECUCIÓN NOCTURNA Y REVISIÓN
+================================================================
+
+1. Tener la propuesta definitiva y permisos revisados. Obtener el ID.
+   No enviar dentro de Codex una orden de iniciar fase 2: la aprobación
+   efectiva se enviará desde el supervisor. No mantener un turno activo.
+   Salir de la interfaz de Codex con /quit (si existe) o el mecanismo
+   indicado por el CLI, conservando la sesión. No ejecutar simultáneamente
+   otra instancia de Codex sobre esa sesión ni dos supervisores.
+
+2. Primera Terminal (independiente):
+
+caffeinate -dims
+
+   Mantenerla activa. Mac conectada al cargador, tapa abierta y sin
+   reiniciar/apagar el equipo. caffeinate no garantiza actividad con la
+   tapa cerrada ni protege de cortes eléctricos o cierres de sesión.
+   -d evita suspensión de pantalla; -i, reposo por inactividad;
+   -m, reposo del disco; -s, reposo del sistema mientras esté en CA.
+   Mantener conexión de red. No dejar otro caffeinate innecesario activo.
+
+3. Verificar que la recarga automática de créditos esté desactivada y que
+   no haya crédito adicional disponible, según la política del original.
+   No cambiar el plan, método de autenticación, cuenta o controles de
+   gasto durante la ejecución. No compartir credenciales con ChatGPT.
+
+4. Segunda Terminal:
+
+cd "/ruta/absoluta/del/proyecto"
+git status --short
+
+   Pegar el bloque Python completo generado por ChatGPT para esta tarea
+   (incluido el delimitador final PY). No pegar el ejemplo histórico sin
+   adaptarlo. Introducir el UUID cuando lo solicite. Revisar sesión,
+   proyecto, modelo, razonamiento y estado de cuota; escribir APRUEBO
+   solo si todo es correcto. Si no se aprueba, el script se cancela.
+   Si ya no hay cuota, el supervisor espera el reinicio verificable.
+
+5. Mantener la segunda Terminal abierta. El supervisor registra cada
+   intento, espera si se agota una ventana, comprueba la cuota de nuevo y
+   reanuda la misma sesión con el mismo prompt. Si ambas ventanas están
+   agotadas, espera hasta el reset más tardío. Reanudar conserva la sesión
+   y los archivos, pero no garantiza recuperar el razonamiento interrumpido.
+   El código original usa max(120, reset - hora actual + 30 segundos).
+   No repetir la orden manualmente mientras haya un intento activo.
+   Si se necesita observar el progreso, abrir una tercera Terminal y usar
+   tail -f sobre el supervisor.log de la ruta OUT informada por ChatGPT.
+
+6. Al regresar, revisar supervisor.log y el TXT de entrega indicado por
+   el mensaje FASE 2 COMPLETADA. Revisar checkpoint.md, completado.txt y
+   git status --short / git diff --stat desde la raíz real. Los archivos
+   .jsonl contienen eventos y .stderr errores de cada intento.
+   El marcador verifica el cierre declarado por Codex, no certifica la
+   corrección del trabajo ni sustituye una revisión del código/pruebas.
+   Si quedan limitaciones, verificar si estaban aprobadas o si hay tareas
+   realmente pendientes. No ejecutar commit/push automáticamente.
+
+7. Si se detiene por un error ajeno a cuota, no relanzar a ciegas.
+   Llevar al chat el mensaje exacto, supervisor.log y fragmentos relevantes
+   de .stderr/.jsonl (sin datos privados), checkpoint y estado de Git.
+   Si procede reanudar manualmente, verificar que el proceso anterior
+   terminó, conservar el SID, OUT y alcance aprobado, y corregir la causa.
+   No eliminar supervisor.lock para forzar una ejecución; flock se libera
+   al cerrar los descriptores, no por eliminar el archivo.
+   completado.txt evita repetir una tarea ya marcada como terminada; no
+   borrarlo para iniciar una tarea distinta. Usar nueva tarea/OUT adecuado.
+   Para detener la espera o proceso en primer plano, Ctrl+C; comprobar
+   después que Codex ya no sigue activo antes de relanzar. Detener también
+   caffeinate con Ctrl+C cuando no sea necesario.
+
+RESULTADO REAL DE REFERENCIA (UNITY)
+30/11/2026, hora Perú (-0500), sesión de animaciones Pachinko Heroes:
+01:40:31 intento 1; 01:47:26 interrupción por cuota.
+03:54:35 intento 2 tras reset; 04:43:23 interrupción por cuota.
+08:55:26 intento 3 tras reset; 08:56:48 FASE 2 COMPLETADA.
+La salida del supervisor confirma dos recuperaciones automáticas y una
+finalización declarada. No se verificaron independientemente los cambios
+ni la calidad de las animaciones. No hubo prueba real en Xcode, ni de
+todos los errores posibles o del agotamiento simultáneo de ambas ventanas.
+
+================================================================
+6. SCRIPT ORIGINAL COMPLETO — REFERENCIA PROBADA EN UNITY
+================================================================
+
+Transcripción del script aportado por el usuario, sin generalizar su
+prompt ni modificar su lógica. Contiene la tarea histórica de animaciones
+solo para preservar el código que realmente funcionó. NO ejecutar para
+una tarea nueva. ChatGPT debe generar un nuevo bloque adaptado según la
+sección 4 una vez aprobada la fase 1.
+
+python3 -B - <<'PY'
+import fcntl, json, os, re, selectors, shutil, subprocess as sp, sys, time, uuid
+from pathlib import Path
+
+with open("/dev/tty", "r") as tty:
+    print("Pega el ID de sesión de Codex: ", end="", flush=True)
+    SID = str(uuid.UUID(tty.readline().strip()))
+
+ROOT = Path.home() / "Desktop/git/Pachinko-Heroes"
+OUT = ROOT / "Logs/animations-phase2" / SID
+CODEX = shutil.which("codex") or str(Path.home() / ".local/bin/codex")
+AUTH = ['-c', 'forced_login_method="chatgpt"']
+MARK = "PACHINKO_ANIMATIONS_PHASE2_COMPLETE"
+
+def quota(session_check=False):
+    with sp.Popen(
+        [CODEX, "app-server", *AUTH, "--listen", "stdio://"],
+        stdin=sp.PIPE, stdout=sp.PIPE, bufsize=0
+    ) as p:
+        with selectors.DefaultSelector() as ready:
+            ready.register(p.stdout, selectors.EVENT_READ)
+            pending = bytearray()
+
+            def send(msg):
+                p.stdin.write((json.dumps(msg) + "\n").encode())
+
+            def ask(i, method, **params):
+                msg = dict(id=i, method=method)
+                if params:
+                    msg["params"] = params
+                send(msg)
+                end = time.monotonic() + 30
+
+                while time.monotonic() < end:
+                    while b"\n" in pending:
+                        raw, _, rest = pending.partition(b"\n")
+                        pending[:] = rest
+
+                        if not raw.strip():
+                            continue
+
+                        event = json.loads(raw)
+
+                        if event.get("id") == i:
+                            if "error" in event:
+                                raise RuntimeError(
+                                    event["error"].get("message", method)
+                                )
+                            return event["result"]
+
+                    if not ready.select(max(0, end - time.monotonic())):
+                        break
+
+                    chunk = os.read(p.stdout.fileno(), 65536)
+                    if not chunk:
+                        break
+                    pending.extend(chunk)
+
+                raise RuntimeError("Sin respuesta de " + method)
+
+            try:
+                ask(
+                    1, "initialize",
+                    clientInfo={
+                        "name": "pachinko_animations",
+                        "version": "1"
+                    }
+                )
+                send({"method": "initialized"})
+
+                if session_check:
+                    t = ask(
+                        2, "thread/read",
+                        threadId=SID,
+                        includeTurns=False
+                    )["thread"]
+
+                    if (
+                        t["id"] != SID
+                        or Path(t["cwd"]).resolve() != ROOT.resolve()
+                    ):
+                        raise RuntimeError(
+                            "La sesión no coincide con el proyecto"
+                        )
+
+                return ask(3, "account/rateLimits/read")
+
+            finally:
+                if p.poll() is None:
+                    p.terminate()
+                    try:
+                        p.wait(timeout=3)
+                    except sp.TimeoutExpired:
+                        p.kill()
+                        p.wait(timeout=3)
+
+
+def blocked_until(q, account):
+    bucket = q["rateLimitsByLimitId"]["codex"]
+    c = bucket["credits"]
+
+    if not account or q["accountId"] != account:
+        raise RuntimeError("Cambió la cuenta de Codex")
+
+    if c["hasCredits"] is not False or c["unlimited"] is not False:
+        raise RuntimeError("La cuenta tiene créditos disponibles")
+
+    if bucket["spendControlReached"]:
+        raise RuntimeError("Bloqueo de gasto detectado")
+
+    windows = [bucket["primary"], bucket["secondary"]]
+
+    if [w["windowDurationMins"] for w in windows] != [300, 10080]:
+        raise RuntimeError("Ventanas de cuota desconocidas")
+
+    blocked = [
+        w["resetsAt"]
+        for w in windows
+        if w["usedPercent"] >= 100
+    ]
+
+    if blocked:
+        if any(not isinstance(t, int) or t <= 0 for t in blocked):
+            raise RuntimeError("Cuota agotada sin reset verificable")
+        return max(blocked)
+
+    if (
+        q["ordinaryUsageAllowed"] is not True
+        or bucket["rateLimitReachedType"] is not None
+    ):
+        raise RuntimeError("Bloqueo de cuota no reconocido")
+
+    return None
+
+
+def classify(events, stderr, code, last):
+    thread, terminal, error = None, None, ""
+
+    for event in events:
+        kind = event.get("type")
+
+        if kind == "thread.started":
+            thread = event["thread_id"]
+
+        elif kind in ("turn.completed", "turn.failed"):
+            terminal = kind
+            if kind == "turn.failed":
+                error = json.dumps(event.get("error") or error)
+
+        elif kind == "error":
+            error = json.dumps(
+                event.get("message") or event.get("error") or ""
+            )
+
+    if thread not in (None, SID):
+        return "critical"
+
+    if (
+        code == 0
+        and thread == SID
+        and terminal == "turn.completed"
+        and last.splitlines()[-1:] == [MARK]
+    ):
+        return "complete"
+
+    if (
+        (code != 0 or terminal == "turn.failed")
+        and terminal != "turn.completed"
+    ):
+        pattern = r"hit your usage limit|usage[_ ]?limit[_ ]?exceeded"
+
+        if re.search(pattern, error, re.I):
+            return "quota"
+
+        if not error and re.search(
+            r"^(?:Error: )?You['’]ve hit your usage limit\b",
+            stderr, re.I | re.M
+        ):
+            return "quota"
+
+    return "critical"
+
+
+def main():
+    if not Path(CODEX).is_file():
+        raise RuntimeError("No se encontró Codex CLI")
+
+    os.chdir(ROOT)
+    os.umask(0o077)
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    lock = (OUT / "supervisor.lock").open("a")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def log(message):
+        line = f"{time.strftime('%Y-%m-%d %H:%M:%S %z')} {message}"
+        print(line, flush=True)
+
+        with (OUT / "supervisor.log").open("a") as fp:
+            print(line, file=fp)
+
+    done = OUT / "completado.txt"
+
+    if done.exists():
+        log(f"Fase 2 ya completada: {done.read_text().strip()}")
+        return
+
+    log(f"Verificando sesión {SID}")
+    q = quota(session_check=True)
+    account = q["accountId"]
+    reset = blocked_until(q, account)
+
+    log("Sesión, proyecto y esquema de cuota verificados")
+    log("Modelo: GPT-6.2 Astra | Reasoning: High")
+
+    if reset:
+        log(f"Cuota agotada hasta {time.ctime(reset)}")
+    else:
+        log("Cuota disponible")
+
+    with open("/dev/tty", "r") as tty:
+        print(
+            "Escribe APRUEBO para iniciar la fase 2: ",
+            end="", flush=True
+        )
+        if tty.readline().strip() != "APRUEBO":
+            log("Ejecución cancelada")
+            return
+
+    attempt, unconfirmed = 0, False
+
+    prompt = f"""
+APRUEBO EXPLÍCITAMENTE LA FASE 2.
+
+Ejecuta íntegramente la última propuesta de fase 1 aprobada
+en esta sesión, respetando estas precisiones obligatorias.
+
+CHAPTER1
+
+Corrige las animaciones de los 17 enemigos auditados,
+Gunsmith y Powdermonk.
+
+Corrige todas las discontinuidades identificadas, incluyendo
+alturas, posiciones, rotaciones, escalas, poses, referencias
+incorrectas, cierres de ciclos y continuidad angular.
+
+Prioriza modificar valores y tangentes existentes.
+No agregar keyframes innecesarios.
+
+Conserva la personalidad y movimientos intencionales
+de cada personaje.
+
+Respeta Animation Events, duración, release, recuperación,
+hitboxes, colliders y movimiento lógico de combate.
+
+Solo si es indispensable, aplica la mezcla breve propuesta
+entre Idle y Move dentro de la presentación existente.
+
+No modificar el muestreo directo de ataques ni introducir
+regresiones en otros personajes.
+
+CHAPTER2 - HERO_MAGE
+
+Crear su Animator Controller independiente y EXACTAMENTE
+cinco clips nuevos:
+
+1. Flame: invocación de fuego.
+2. Hellfire: salto y aterrizaje con mano contra el suelo.
+3. Aqua Beam: preparación y lanzamiento tipo Kamehameha.
+4. Decay: lanzamiento mediante barrido diagonal.
+5. Meteor Storm: invocación descendente de meteoritos.
+
+Respetar los diseños y timings identificados en fase 1.
+
+No extender la duración del ataque Aqua Beam para igualar
+la duración del VFX. Conservar el contrato de gameplay.
+
+PROHIBIDO crear, modificar, mejorar o dedicar trabajo a
+Idle, Move, Walk, Hurt, Death u otras animaciones no
+ofensivas de Hero_Mage.
+
+Reutilizar referencias existentes únicamente cuando sean
+necesarias para conservar la compatibilidad del controlador.
+
+No modificar VFX, daño, cooldowns ni mecánicas de ataques.
+
+VALIDACIÓN
+
+Priorizar inspección estática, curvas, keyframes, poses,
+bindings, GUID, FileID, estados y referencias.
+
+Evitar utilizar Unity salvo que sea indispensable.
+Si es necesario, utilizar el Editor existente en Edit Mode.
+
+No ejecutar builds, generar imágenes, capturas, videos
+ni herramientas complejas de diagnóstico.
+
+No repetir comprobaciones innecesarias.
+No afirmar validaciones visuales que no se hayan realizado.
+
+PERMISOS
+
+La ejecución es nocturna y no habrá intervención humana.
+
+Utilizar los permisos previamente concedidos y la aprobación
+automática de Codex exclusivamente dentro del alcance aprobado.
+
+Si una operación resulta bloqueada, buscar una alternativa
+segura y sencilla dentro de los permisos disponibles.
+
+Si no es posible, registrar el bloqueo y continuar con
+las demás tareas independientes.
+
+No modificar permisos globales, credenciales ni servicios
+externos. No instalar herramientas innecesarias.
+
+CONTINUIDAD
+
+Antes de editar, revisar git status, git diff y el checkpoint.
+
+Checkpoint persistente:
+{OUT / "checkpoint.md"}
+
+Actualizar después de cada personaje o bloque consistente:
+- Trabajo completado.
+- Archivos afectados.
+- Pruebas realizadas.
+- Pendientes.
+- Bloqueos.
+- Siguiente acción.
+
+No guardar el único checkpoint en Temp.
+
+Si esta sesión está siendo reanudada, recuperar el último
+checkpoint y continuar sin repetir trabajo terminado.
+
+Conservar todos los cambios locales previos del usuario.
+
+No ejecutar commit, push ni operaciones destructivas.
+No modificar funcionalidades ajenas.
+
+FINALIZACIÓN
+
+Entregar un resumen de cambios por personaje, clips nuevos,
+controlador del mago, archivos afectados, keyframes, pruebas
+reales y limitaciones.
+
+Solo cuando toda la implementación aprobada y las
+validaciones locales posibles estén completadas, escribir
+exactamente la siguiente línea como última línea del mensaje:
+
+{MARK}
+
+Si queda implementación pendiente, omitir el marcador.
+"""
+
+    while True:
+        while (reset := blocked_until(q, account)) is not None:
+            log(
+                "Cuota agotada. Próxima comprobación: "
+                + time.ctime(reset)
+            )
+
+            time.sleep(max(120, reset - time.time() + 30))
+            q = quota()
+            unconfirmed = False
+
+        attempt += 1
+        tag = OUT / f"{time.time_ns()}-{attempt}"
+
+        events = tag.with_suffix(".jsonl")
+        stderr = tag.with_suffix(".stderr")
+        last = tag.with_suffix(".txt")
+
+        log(f"Iniciando o reanudando intento {attempt}")
+
+        with events.open("w") as stdout, stderr.open("w") as errors:
+            code = sp.run(
+                [
+                    CODEX, "exec", "--approve-for-me", *AUTH,
+                    "-c", 'model_reasoning_effort="high"',
+                    "resume", "--json",
+                    "-m", "gpt-6.2-astra",
+                    "-o", str(last),
+                    SID, prompt
+                ],
+                stdin=sp.DEVNULL,
+                stdout=stdout,
+                stderr=errors,
+                pass_fds=(lock.fileno(),)
+            ).returncode
+
+        with events.open() as fp:
+            result = classify(
+                (json.loads(line) for line in fp if line.strip()),
+                stderr.read_text(errors="replace"),
+                code,
+                last.read_text().strip() if last.exists() else ""
+            )
+
+        if result == "complete":
+            done.write_text(f"{last}\n")
+            log(f"FASE 2 COMPLETADA. Entrega: {last}")
+            return
+
+        if result != "quota":
+            log("Interrupción ajena a cuota o entrega incompleta")
+            log(f"Eventos: {events}")
+            log(f"Errores: {stderr}")
+            raise SystemExit(1)
+
+        log(f"Interrupción por cuota confirmada. Intento {attempt}")
+        q = quota()
+
+        if blocked_until(q, account) is None:
+            if unconfirmed:
+                log("Codex rechaza la cuota pese a reportar disponibilidad")
+                raise SystemExit(1)
+
+            unconfirmed = True
+            time.sleep(120)
+            q = quota()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (RuntimeError, KeyError, TypeError, ValueError, OSError) as exc:
+        msg = f"Supervisor detenido: {exc}"
+        print(msg, file=sys.stderr, flush=True)
+
+        if OUT.is_dir():
+            with (OUT / "supervisor.log").open("a") as fp:
+                print(msg, file=fp)
+
+        raise SystemExit(1)
+PY

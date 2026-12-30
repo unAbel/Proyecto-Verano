@@ -1,0 +1,90 @@
+# Texto con LF en Mac y Windows; los binarios no se modifican.
+* text=auto eol=lf
+
+# Archivos de Unity en texto
+*.meta text eol=lf
+*.asset text=auto eol=lf
+*.prefab text eol=lf
+*.unity text eol=lf
+*.mat text eol=lf
+*.controller text eol=lf
+*.overrideController text eol=lf
+*.anim text eol=lf
+*.mask text eol=lf
+*.playable text eol=lf
+*.physicMaterial text eol=lf
+*.physicsMaterial2D text eol=lf
+*.renderTexture text eol=lf
+*.flare text eol=lf
+*.giparams text eol=lf
+*.lighting text eol=lf
+*.preset text eol=lf
+
+# Excepciones: .asset binarios (deben ir después de *.asset)
+LightingData.asset binary
+NavMesh*.asset binary
+
+# Código, shaders y configuración
+*.cs text eol=lf
+*.asmdef text eol=lf
+*.asmref text eol=lf
+*.rsp text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.shader text eol=lf
+*.compute text eol=lf
+*.hlsl text eol=lf
+*.cginc text eol=lf
+*.uxml text eol=lf
+*.uss text eol=lf
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Scripts de Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Imágenes y modelos
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.psd binary
+*.psb binary
+*.tga binary
+*.tif binary
+*.tiff binary
+*.exr binary
+*.aseprite binary
+*.fbx binary
+*.blend binary
+
+# Audio y video
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.aif binary
+*.aiff binary
+*.mp4 binary
+*.mov binary
+
+# Librerías, paquetes, fuentes y documentos
+*.dll binary
+*.so binary
+*.dylib binary
+*.a binary
+*.aar binary
+*.jar binary
+*.zip binary
+*.unitypackage binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

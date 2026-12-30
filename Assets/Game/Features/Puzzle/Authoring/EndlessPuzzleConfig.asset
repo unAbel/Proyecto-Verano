@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efd83b56cccaa483380d7b0d37304f54, type: 3}
+  m_Name: EndlessPuzzleConfig
+  m_EditorClassIdentifier: ChainFall.Runtime::ChainFall.Features.Puzzle.Authoring.PuzzleConfigAsset
+  _tuning:
+    InitialRows: 5
+    SwapTicks: 4
+    ClearTicks: 22
+    PopIntervalTicks: 4
+    FastPopAfter: 12
+    HoverTicks: 9
+    MinimumHoverTicks: 6
+    FallTicks: 2
+    ConversionTicks: 18
+    InitialRiseRowsPerSecond: 0.10
+    RiseIncrementRowsPerSecond: 0.05
+    RiseIncreaseIntervalSeconds: 35
+    MaximumRiseRowsPerSecond: 0.9
+    ManualRaiseRowsPerSecond: 8
+    GraceSeconds: 2
+    ComboStopSeconds: 0.7
+    ComboExtraSeconds: 0.12
+    ChainStopSeconds: 0.95
+    ChainExtraSeconds: 0.2
+    DangerStopSeconds: 0.5
+    MaxStopSeconds: 2.75
+    PanelPoints: 10
+    ComboExtraPoints: 20
+    ChainExtraPoints: 50
+    AttackWarningSeconds: 1.45
+    FirstAttackWarningSeconds: 1.8
+    DeliveryGapSeconds: 0.8
+    FastPopIntervalTicks: 2
+    Rules:
+      EnableComboAttacks: 1
+      EnableChainAttacks: 1
+      EnableGarbageConversion: 1
+      EnableClassicGarbagePropagation: 0
+      EnableAttackCancellation: 0
+      EnableStopTime: 1
+      EnableAutomaticRise: 1
+      EnableProgressiveRiseSpeed: 1
+      EnableManualRaise: 1
+      EnableShockPanels: 1
+      EnableMetalGarbage: 1
+      ShockPanelPercent: 0
+      EnableChainedGarbage: 0
+      ChainedGarbageMinimumChainDepth: 4
+      LockedPanelClearBatches: 3
+      AllowLockedPanelsInMatches: 0
+      HoverReductionIntervalSeconds: 22
+  _pressure: {fileID: 11400000, guid: 92951867640e5b319ce10e6de6194694, type: 2}
+  _easy:
+    ReactionTicks: 42
+    Depth: 1
+    Width: 1
+    MaxNodes: 40
+    DecisionNoise: 420
+  _normal:
+    ReactionTicks: 21
+    Depth: 3
+    Width: 4
+    MaxNodes: 180
+    DecisionNoise: 0
+  _insane:
+    ReactionTicks: 9
+    Depth: 6
+    Width: 7
+    MaxNodes: 600
+    DecisionNoise: 0

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16f2fc43494f5481b5e30e2081169f5a, type: 3}
+  m_Name: SmallGarbage
+  m_EditorClassIdentifier: ChainFall.Runtime::ChainFall.Features.Puzzle.Authoring.GameplayScenarioConfigAsset
+  _instructions: "Observa la entrada y aterrizaje de un 1×1 y un 2×1 de tipos distintos."
+  _setup:
+    BoardSeed: 7
+    UseCustomBoard: 1
+    BoardRows:
+    - "CAMZVC"
+    Preview: ""
+    GeneratedRows: []
+    Locks: []
+    Garbage: []
+    Volleys:
+    - AtSeconds: 0.25
+      WarningSeconds: 0.25
+      Source: 3
+      Count: 0
+      Width: 1
+      Height: 1
+      Kind: 1
+    - AtSeconds: 1
+      WarningSeconds: 0.25
+      Source: 3
+      Count: 0
+      Width: 2
+      Height: 1
+      Kind: 0
+  _rulesPreset: {fileID: 0}
+  _pressureMode: 2
+  _enableAutomaticRise: 0
+  _enableCancellation: 0
+  _enableClassicPropagation: 0
+  _enableChainedGarbage: 0
+  _allowLockedPanelsInMatches: 0
+  _lockedPanelClearBatches: 3

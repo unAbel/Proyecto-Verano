@@ -1,0 +1,8 @@
+{
+  "name": "ChainFall.Multiplayer.Unity",
+  "references": [
+    "ChainFall.Puzzle.Core", "ChainFall.Multiplayer.Protocol",
+    "Unity.Services.Core", "Unity.Services.Multiplayer", "Unity.Services.Authentication",
+    "Unity.Networking.Transport", "Unity.Collections"
+  ]
+}

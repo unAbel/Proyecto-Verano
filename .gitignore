@@ -1,0 +1,145 @@
+# =========================
+# Carpetas generadas por Unity (solo en la raíz)
+# =========================
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+
+# Recovery
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
+# Asset Store tools
+/Assets/AssetStoreTools*
+
+# =========================
+# IDE
+# =========================
+.vs/
+.vscode/
+.idea/
+.history/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.sln.iml
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.pdb.meta
+*.mdb
+*.opendb
+*.VC.db
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# =========================
+# Android
+# =========================
+.gradle/
+/.utmp/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.keystore-userprefs
+
+# =========================
+# iOS
+# =========================
+*.ipa
+*.p12
+*.p8
+*.mobileprovision
+*.xcworkspace
+*.xcodeproj
+*.xcuserdata
+*.xcuserstate
+DerivedData/
+
+# CocoaPods
+Pods/
+
+# =========================
+# Addressables
+# =========================
+/ServerData/
+
+# Generated Addressables linker
+/Assets/AddressableAssetsData/link.xml
+/Assets/AddressableAssetsData/link.xml.meta
+
+# =========================
+# Unity Cloud Build
+# =========================
+sysinfo.txt
+
+# =========================
+# Native plugins
+# =========================
+# DLL, SO, DYLIB y BUNDLE deben poder
+# versionarse para Android, iOS y Editor.
+# No excluir estas extensiones globalmente.
+
+# =========================
+# Archivos comprimidos
+# =========================
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# =========================
+# Agentes: compartir configuración y skills del proyecto
+# =========================
+/.agents/**/.env
+/.agents/**/.env.*
+/.agents/**/credentials*
+/.agents/**/tokens*
+/.agents/**/secrets*
+/.agents/**/auth.json
+/.agents/**/config.local.*
+/.agents/**/.cache/
+/.agents/**/__pycache__/
+/.agents/**/*.log
+/.codex/**/.env
+/.codex/**/.env.*
+/.codex/**/credentials*
+/.codex/**/tokens*
+/.codex/**/secrets*
+/.codex/**/auth.json
+/.codex/**/config.local.*
+/.codex/**/.cache/
+/.codex/**/__pycache__/
+/.codex/**/*.log
+
+
+
+
+/Assets/GeneratedLocalRepo/
+/Assets/GeneratedLocalRepo.meta
+crashlytics-build.properties
+/Assets/Firebase/Plugins/x86_64/*.bundle
+/Assets/Firebase/Plugins/x86_64/*.bundle.meta
+/Assets/Firebase/Plugins/x86_64/*.so
+/Assets/Firebase/Plugins/x86_64/*.so.meta
+
+/.codex-runs/

@@ -1,0 +1,5 @@
+{
+  "name": "ChainFall.Multiplayer.Protocol",
+  "references": ["ChainFall.Puzzle.Core"],
+  "noEngineReferences": true
+}

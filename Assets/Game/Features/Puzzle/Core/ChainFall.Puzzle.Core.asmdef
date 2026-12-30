@@ -1,0 +1,5 @@
+{
+  "name": "ChainFall.Puzzle.Core",
+  "rootNamespace": "ChainFall.Features.Puzzle",
+  "noEngineReferences": true
+}

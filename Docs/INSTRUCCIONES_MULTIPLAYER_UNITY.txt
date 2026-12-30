@@ -1,0 +1,95 @@
+CHAINFALL | CONFIGURAR ONLINE VERSUS
+===================================
+
+Alcance
+La integración se ha compilado en EditMode. No se han hecho llamadas de juego a
+UGS, cambios de Dashboard ni pruebas físicas durante el desarrollo automatizado.
+El proyecto guarda un identificador Cloud. Su presencia no demuestra acceso a
+la organización, habilitación de servicios ni facturación disponible.
+
+1. Verificar el proyecto en Unity Cloud
+--------------------------------------
+1. Entra en https://cloud.unity.com/ con una cuenta autorizada.
+2. Selecciona la organización del proyecto. ProjectSettings.asset indica
+   unrealabel y nombre Cloud Demo. El producto visible se llama ChainFall.
+3. Abre el proyecto en Projects y comprueba su Project ID en la configuración
+   del proyecto. Debe coincidir con 4f401fa9-8874-428d-a66f-f93f6a13cda8.
+   Si no aparece, comprueba primero organización y permisos. Evita crear otro
+   proyecto para uno de los dos dispositivos.
+4. En el selector de entornos del proyecto elige production. OnlineMatch usa
+   UnityServices.InitializeAsync() sin sobrescribir el entorno. El valor por
+   defecto del paquete Core instalado es production. El selector del Dashboard
+   determina qué datos ves. Cambiarlo por sí solo no modifica el ejecutable.
+5. En Unity Hub abre Demo con 6000.6.9f1. En Edit > Project Settings > Services
+   comprueba el proyecto vinculado. Si no aparece, en la configuración general
+   selecciona Use an existing Unity project ID, elige la misma organización
+   y Demo, y usa Link project ID. Verifica el identificador antes de continuar.
+   No edites a mano el GUID ni copies tokens al proyecto.
+
+2. Servicios usados
+-------------------
+1. Dentro del mismo proyecto abre Gaming Services. Si cambia la navegación,
+   usa la búsqueda de productos del Dashboard por los nombres siguientes.
+2. Authentication. Abre su página de configuración y completa la activación
+   inicial si la solicita. El código llama SignInAnonymouslyAsync. No requiere
+   configurar Google, Apple, perfiles comerciales ni credenciales externas.
+   Una instalación nueva puede obtener otra identidad. Para la prueba utiliza
+   dos instalaciones independientes.
+3. Multiplayer > Lobby. Abre Overview y comprueba que el servicio está
+   disponible para el proyecto. Si aparece Get started, completa el alta del
+   servicio. Sessions gestiona la membresía y los datos. El índice String1 y
+   la propiedad de jugador proof se establecen al crear o unirse a la sala.
+   No hay un esquema de base de datos que desplegar.
+4. Multiplayer > Relay. Abre Overview y comprueba acceso, límites y estado
+   de activación. Completa el alta si el Dashboard la solicita. Consulta Usage
+   y precios antes de hacer pruebas a escala. El Host solicita la asignación
+   por Sessions. No crees servidores, claves de Relay ni asignaciones manuales.
+5. Quick Join usa Sessions y Lobby. No hay que desplegar una cola de
+   Matchmaker, reglas de ranking, Cloud Code ni hosting dedicado.
+6. No se han verificado los menús de esta cuenta. Los nombres de productos
+   identifican los servicios que hay que localizar si la navegación de Unity
+   cambia. No introduzcas credenciales en archivos de configuración.
+
+3. Verificar Unity
+------------------
+1. Abre Window > Package Management > Package Manager. En In Project comprueba
+   la resolución del manifest y el lock del proyecto.
+   com.unity.services.multiplayer   2.5.1
+   com.unity.services.authentication 3.9.1
+   com.unity.transport              6.6.0 integrado en el Editor
+   com.unity.services.core          1.19.1 transitivo
+   com.unity.services.qos           1.5.1 transitivo
+   com.unity.services.wire          1.6.2 transitivo
+   El resto de transitivas figura en Packages/packages-lock.json.
+   Multiplayer 1.2.1 dio CS0619 en este Editor. No uses esa versión.
+2. En File > Build Profiles comprueba la lista de escenas. Deja habilitada
+   Assets/Game/Scenes/Puzzle.unity como primera escena, también si el perfil
+   sobrescribe la lista global. No hay otra escena de red.
+3. GameBootstrap construye las vistas al iniciar. No añadas NetworkManager,
+   NetworkObjects, una segunda cámara ni un segundo EventSystem.
+4. El preset es Assets/Game/Features/Puzzle/Authoring/EndlessPuzzleConfig.asset.
+   Ambas instalaciones deben usar el mismo código y configuración. Versus activa
+   cancelación y elimina Survival Pressure en una copia del preset.
+5. OnlineMatch configura DTLS, un handler propio, máximo dos participantes y
+   autenticación bajo demanda. La búsqueda filtra plazas y versión de reglas.
+   El código compartido es el de la sesión. No existe campo para introducir
+   un código de asignación de Relay ni una IP.
+6. Continúa con PRUEBAS_FISICAS_ANDROID_IOS.txt. El modo offline debe abrir
+   incluso si el dispositivo no tiene acceso a Unity Cloud.
+
+Fuentes de referencia
+https://docs.unity.com/en-us/services/getting-started
+https://docs.unity.com/en-us/authentication/use-anon-sign-in
+https://docs.unity.com/en-us/mps-sdk/install-and-upgrade
+https://docs.unity.com/en-us/mps-sdk/manage-session-network-connection
+https://docs.unity.com/en-us/mps-sdk/networking/relay-integration
+https://docs.unity.com/en-us/mps-sdk/matchmake-lobby
+https://unity.com/products/gaming-services/pricing
+
+Revisión de plataforma
+Consulta CONFIGURACION_IOS_ANDROID.txt antes de generar cada cliente.
+Comprueba la misma versión de reglas en los dos paquetes. En Quick Join
+cancela durante la creación y durante el desempate. Espera a que se libere
+la operación anterior y verifica que una nueva sala admite un único rival.
+Comprueba una revancha con ambos participantes votando en orden inverso.
+Estas comprobaciones del servicio y su limpieza siguen pendientes.

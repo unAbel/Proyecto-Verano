@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16f2fc43494f5481b5e30e2081169f5a, type: 3}
+  m_Name: CancellationExcess
+  m_EditorClassIdentifier: ChainFall.Runtime::ChainFall.Features.Puzzle.Authoring.GameplayScenarioConfigAsset
+  _instructions: "Espera el aviso y luego A3↔B3: 7−3=4 de excedente."
+  _setup:
+    BoardSeed: 7
+    UseCustomBoard: 1
+    BoardRows:
+    - "CA...."
+    - "CA...."
+    - "AC...."
+    - "CA...."
+    Preview: ""
+    GeneratedRows: []
+    Locks: []
+    Garbage: []
+    Volleys:
+    - AtSeconds: 0.25
+      WarningSeconds: 5
+      Source: 3
+      Count: 0
+      Width: 3
+      Height: 1
+      Kind: 0
+  _rulesPreset: {fileID: 0}
+  _pressureMode: 2
+  _enableAutomaticRise: 0
+  _enableCancellation: 1
+  _enableClassicPropagation: 0
+  _enableChainedGarbage: 0
+  _allowLockedPanelsInMatches: 0
+  _lockedPanelClearBatches: 3

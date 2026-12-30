@@ -1,0 +1,43 @@
+PREPARACIÓN DEL PROYECTO Y EJECUCIÓN NOCTURNA
+macOS | Proyecto nuevo | 2026-12-01
+
+A. CREAR PROYECTO
+1. Unity Hub -> New project -> versión Unity 6 ya instalada y funcional. Referencia previa del usuario en Mac: 6000.6.9f1; usar esa si sigue disponible, no instalar/actualizar por defecto. Template Universal 2D (URP 2D vacío; verificar nombre en Hub), no sample project. Si no está disponible, resolver antes de fase 2. No mezclar pipelines.
+2. Project name: PanelRise (provisional); location: ~/Desktop/git. Ruta propuesta: /Users/unabel/Desktop/git/PanelRise. No usar Pachinko-Heroes ni su Firebase. Esperar importación inicial/compilación; abrir editor en Edit Mode, no Play. No cambiar plataforma ni instalar módulos ahora si solo se hará demo en editor; para builds posteriores Android Build Support + SDK/NDK/OpenJDK e iOS Build Support (Xcode para dispositivo), desde Hub. No se requieren builds en esta tarea.
+3. Copiar 01–05 de este ZIP a la carpeta Docs/ de la raíz del proyecto, junto a Assets, Packages y ProjectSettings (no dentro de Assets). Puedes guardar también 06–07 y Reference allí si quieres conservar contexto. No importar docs como assets. No copiar scripts/escenas del juego anterior.
+4. Git: si nuevo proyecto sin repo, inicializar git y preparar .gitignore Unity antes de trabajar (Library/, Temp/, Obj/, Logs/, UserSettings/, Builds/, .DS_Store y .codex-runs/; conservar Assets/.meta, Packages, ProjectSettings, Docs). Usuario decide commit baseline; Codex no hace commit/push. Si ya hay repo, preservar estado y .gitignore. No añadir remote.
+5. Player Settings: orientación Portrait, no landscape, safe area en UI; Codex propone y aplica en fase 2. No cambiar firma/bundle IDs reales, store settings, SDKs ni instalar Firebase. Canvas uGUI con Input System o EventSystem compatible con paquete existente: Codex verifica manifest, Active Input Handling y módulo de input; evitar doble módulo. Unity Test Framework para EditMode si instalado; si falta, pedir permiso de dependencia mínima en fase 1. TMP si ya disponible; evitar instalación/reimportación extensa si no se necesita. No añadir paquetes por precaución.
+
+B. TERMINAL (RUTA PROPUESTA; ajustar si elegiste otra)
+cd "$HOME/Desktop/git/PanelRise"
+pwd -P
+cat ProjectSettings/ProjectVersion.txt
+git status --short
+command -v codex
+codex --version
+python3 --version
+ls Docs
+
+Si no existe repo y lo quieres local:
+git init
+
+No instalar/reinstalar Codex, Unity CLI, Agent Plugin ni skills de Pachinko. Si tienes CLI Unity autorizado y necesario para scene wiring: unity pipeline editors / unity command editor status (solo si esos comandos existen). Si no, Codex propone Editor script de authoring puntual o ruta segura con APIs disponibles, sin YAML ciego. No abrir segunda instancia de Unity en proyecto ocupado. Unity puede seguir abierto durante análisis, cambios de C# y documentación. Para autoría o pruebas por batchmode sobre el mismo proyecto, el usuario cierra el Editor cuando corresponda. Si está ocupado, avanzar en las tareas independientes y aplazar ese comando. Cerrar el Editor requiere autorización expresa.
+
+Ejecutar:
+codex
+
+Usar /model para modelo/razonamiento disponible; referencia de la guía: GPT-6.2 Astra, High, no asumir que nombre sigue vigente. /status para verificar ruta y sesión. Pegar TODO el archivo 07_PROMPT_CODEX_DEMO.txt. No enviar APRUEBO dentro de la interfaz. Fase 1 investiga, propone y pide permisos, se detiene.
+
+C. ANTES DE DORMIR (NO INICIAR SIN PROPUESTA)
+Traer a ChatGPT propuesta definitiva, respuestas/permisos y Session ID exacto (UUID) de /status o salida de CLI. Verificar directorio real con pwd -P. Aprobar decisiones de gameplay, herramientas de scene authoring y una compilación/test EditMode si es necesario. No aprobar Play Mode, capturas, videos, builds ni accesos externos ajenos. Resolver manualmente permisos de macOS (TCC), dependencias, sesión de Unity y condiciones de CLI; el texto de aprobación no concede permisos técnicos ni garantiza que persistan al reanudar.
+ChatGPT generará entonces un único bloque python3 - <<'PY' completo adaptado a esta tarea, usando como base Reference/CODEX_GUIA_DOS_FASES_Y_REANUDACION_ORIGINAL.txt §6. No utilizar script histórico directamente (contiene instrucciones, root y marker de otro proyecto). No generar nuevo supervisor sin aprobación, SID y ruta. Conservar misma sesión, checkpoint y directorio .codex-runs/<tarea>/<SID> (o ruta aprobada), marcador único, logs persistentes, lock. Verificar flags y esquema app-server real, autorización expresa para --approve-for-me si existe, sandbox y política de gasto de la guía. El supervisor debe esperar reset verificable de 5h/semanal cuando se agote cuota, no evadir límites, no comprar créditos ni cambiar cuenta. Si crédito disponible, esquema inesperado, permiso no resuelto u otro error, seguir política fail-closed de la guía; registrar bloqueo y detener si corresponde. No prometer funcionamiento con CLI diferente ni recuperación exacta de razonamiento interrumpido.
+
+Orden después de aprobar: salir de Codex con /quit (si disponible); no turno activo, no sesiones paralelas. Primera Terminal: caffeinate -dims. Mac con cargador, tapa abierta, red, sin apagar. Confirmar que no haya crédito adicional/recarga automática según guía original. Segunda Terminal: cd a raíz real, pegar supervisor adaptado, introducir SID si lo solicita y escribir APRUEBO tras comprobar datos. Mantener ambas terminales abiertas. Si límite alcanza 100%, espera reset y reanuda misma sesión; checkpoint conserva avances, no garantía de recuperar razonamiento. No hacer reset manual a ciegas ni otro proceso concurrente. Revisar supervisor.log, checkpoint.md, completado.txt, JSONL/stderr y git diff al regresar. Detener caffeinate cuando acabe. Si error ajeno a cuota, no relanzar a ciegas.
+
+D. DATOS AÚN NO CONFIRMADOS
+Ruta, nombre y versión real del proyecto nuevo; paquetes/input/test framework instalados; CLI/flags/permissions reales; plan de investigación de Codex, decisiones finales de ritmo/input y SID; disponibilidad de herramienta para scene authoring/test sin Play. No bloquean redactar documentos ni empezar fase 1, sí deben quedar resueltos antes del supervisor. Scope recomendado: una escena local, ninguna integración Firebase todavía.
+
+REFERENCIAS EXTERNAS DE CONFIGURACIÓN
+https://docs.unity3d.com/6000.1/Documentation/Manual/2d-game-creation-wokflow.html
+https://docs.unity3d.com/Manual/urp/creating-a-new-project-with-urp.html
+https://docs.unity3d.com/Manual/android-sdksetup.html

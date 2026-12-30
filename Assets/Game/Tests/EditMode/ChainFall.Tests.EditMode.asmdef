@@ -1,0 +1,7 @@
+{
+  "name": "ChainFall.Tests.EditMode",
+  "rootNamespace": "ChainFall.Tests.EditMode",
+  "references": ["ChainFall.Puzzle.Editor", "ChainFall.Multiplayer.Protocol", "ChainFall.Puzzle.Core", "ChainFall.Runtime", "UnityEngine.UI", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
